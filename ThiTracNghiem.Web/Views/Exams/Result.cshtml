@@ -1,0 +1,84 @@
+@model ThiTracNghiem.Web.Models.Exams.ExamResultViewModel
+@{
+    ViewData["Title"] = "Kết quả bài thi";
+}
+
+<section class="page-heading">
+    <div>
+        <span class="section-kicker">KẾT QUẢ BÀI THI</span>
+        <h1>@Model.SessionTitle</h1>
+        <p class="text-secondary mb-0">@Model.SubjectName • @Model.Status.ToDisplayText()</p>
+    </div>
+    <div class="score-box">
+        <span>Điểm đạt được</span>
+        <strong>@Model.Score / @Model.TotalScore</strong>
+    </div>
+</section>
+
+<section class="exam-summary-bar mb-4">
+    <article>
+        <span>Bắt đầu</span>
+        <strong>@Model.StartedAt.ToString("dd/MM/yyyy HH:mm")</strong>
+    </article>
+    <article>
+        <span>Nộp bài</span>
+        <strong>@Model.SubmittedAt?.ToString("dd/MM/yyyy HH:mm")</strong>
+    </article>
+    <article>
+        <span>Điểm số</span>
+        <strong>@Model.Score / @Model.TotalScore</strong>
+    </article>
+</section>
+
+<section class="content-card mb-4">
+    <dl class="info-list">
+        <div><dt>Bắt đầu</dt><dd>@Model.StartedAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
+        <div><dt>Hết giờ</dt><dd>@Model.DueAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
+        <div><dt>Nộp bài</dt><dd>@Model.SubmittedAt?.ToString("dd/MM/yyyy HH:mm")</dd></div>
+    </dl>
+</section>
+
+<div class="question-stack">
+    @foreach (var item in Model.Questions)
+    {
+        <section class="content-card question-card">
+            <div class="question-card-head">
+                <div>
+                    <span class="mini-kicker">CÂU @item.DisplayOrder</span>
+                    <h2 class="h5 mt-2 mb-0">@item.Prompt</h2>
+                </div>
+                <span class="badge rounded-pill @(item.IsCorrect ? "text-bg-success" : "text-bg-danger")">
+                    @(item.IsCorrect ? "Đúng" : "Sai")
+                </span>
+            </div>
+
+            @if (item.Type == QuestionType.MultipleChoice)
+            {
+                <div class="option-list mt-3">
+                    @for (var index = 0; index < item.Options.Count; index++)
+                    {
+                        var cssClass = index == item.CorrectOptionIndex
+                            ? "option-item correct"
+                            : index == item.SelectedOptionIndex
+                                ? "option-item wrong"
+                                : "option-item";
+
+                        <div class="@cssClass">
+                            <span>@item.Options[index]</span>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="mb-1 mt-3"><strong>Đáp án của bạn:</strong> @item.AnswerText</p>
+                <p class="mb-1"><strong>Đáp án đúng:</strong> @item.CorrectTextAnswer</p>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(item.Explanation))
+            {
+                <div class="answer-note mt-3">@item.Explanation</div>
+            }
+        </section>
+    }
+</div>

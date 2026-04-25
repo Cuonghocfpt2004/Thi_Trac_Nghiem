@@ -1,0 +1,71 @@
+@model Subject
+@{
+    ViewData["Title"] = "Chi tiết môn học";
+}
+
+<section class="page-heading">
+    <div>
+        <span class="section-kicker">CHI TIẾT MÔN HỌC</span>
+        <h1>@Model.Name</h1>
+        <p class="text-secondary mb-0">@Model.Description</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-dark" asp-action="Edit" asp-route-id="@Model.Id">Sửa môn</a>
+        <a class="btn btn-accent" asp-controller="Questions" asp-action="Create" asp-route-subjectId="@Model.Id">Thêm câu hỏi</a>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <section class="content-card h-100">
+            <h2 class="h5">Thông tin chính</h2>
+            <dl class="info-list">
+                <div><dt>Mã môn</dt><dd>@Model.Code</dd></div>
+                <div><dt>Phụ trách</dt><dd>@Model.ManagerUser?.FullName</dd></div>
+                <div><dt>Trạng thái</dt><dd>@(Model.IsActive ? "Kích hoạt" : "Ẩn")</dd></div>
+                <div><dt>Số câu hỏi</dt><dd>@Model.Questions.Count</dd></div>
+                <div><dt>Số kỳ thi</dt><dd>@Model.ExamSessions.Count</dd></div>
+            </dl>
+        </section>
+    </div>
+    <div class="col-lg-8">
+        <section class="content-card mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 mb-0">Câu hỏi gần đây</h2>
+                <a class="btn btn-outline-dark btn-sm" asp-controller="Questions" asp-action="Index" asp-route-subjectId="@Model.Id">Xem toàn bộ</a>
+            </div>
+            <div class="stack-list">
+                @foreach (var item in Model.Questions.OrderByDescending(x => x.CreatedAt).Take(5))
+                {
+                    <div class="stack-item">
+                        <div>
+                            <strong>@item.Content</strong>
+                            <p class="mb-1 text-secondary">@item.Type.ToDisplayText() • @item.Points điểm</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="content-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 mb-0">Kỳ thi đã cấu hình</h2>
+                <a class="btn btn-outline-dark btn-sm" asp-controller="ExamSessions" asp-action="Create" asp-route-subjectId="@Model.Id">Tạo kỳ thi</a>
+            </div>
+            <div class="stack-list">
+                @foreach (var session in Model.ExamSessions.OrderByDescending(x => x.StartsAt))
+                {
+                    <a class="stack-item stack-link" asp-controller="ExamSessions" asp-action="Details" asp-route-id="@session.Id">
+                        <div>
+                            <strong>@session.Title</strong>
+                            <p class="mb-1 text-secondary">@session.AssemblyMode.ToDisplayText() • @session.DurationMinutes phút</p>
+                        </div>
+                        <span class="badge rounded-pill @(session.IsPublished ? "text-bg-success" : "text-bg-secondary")">
+                            @(session.IsPublished ? "Công khai" : "Nháp")
+                        </span>
+                    </a>
+                }
+            </div>
+        </section>
+    </div>
+</div>

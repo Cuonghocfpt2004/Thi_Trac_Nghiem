@@ -1,0 +1,78 @@
+@model ThiTracNghiem.Web.Models.Subjects.SubjectFormViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "S&#7917;a m&#244;n h&#7885;c" : "T&#7841;o m&#244;n h&#7885;c";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">QU&#7842;N L&#221; M&#212;N H&#7884;C</span>
+        <h1>@Html.Raw(ViewData["Title"])</h1>
+        <p>&#272;&#7863;t t&#234;n m&#244;n r&#245; r&#224;ng v&#224; gi&#7919; m&#227; m&#244;n ng&#7855;n g&#7885;n &#273;&#7875; c&#225;c m&#224;n qu&#7843;n l&#253; d&#7877; qu&#233;t h&#417;n.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-outline-dark" asp-action="Index">Quay l&#7841;i</a>
+    </div>
+</section>
+
+<section class="form-shell">
+    <div class="form-shell-grid">
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="Code" class="form-label">M&#227; m&#244;n</label>
+                    <input asp-for="Code" class="form-control" />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Name" class="form-label">T&#234;n m&#244;n</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">M&#244; t&#7843;</label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                @if (User.IsInRole(RoleNames.Admin))
+                {
+                    <div class="col-md-6">
+                        <label asp-for="ManagerUserId" class="form-label">Gi&#7843;ng vi&#234;n ph&#7909; tr&#225;ch</label>
+                        <select asp-for="ManagerUserId" class="form-select" asp-items="ViewBag.TeacherOptions">
+                            <option value="">-- Ch&#7885;n gi&#7843;ng vi&#234;n --</option>
+                        </select>
+                        <span asp-validation-for="ManagerUserId" class="text-danger"></span>
+                    </div>
+                }
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label">M&#244;n h&#7885;c &#273;ang ho&#7841;t &#273;&#7897;ng</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-accent">L&#432;u m&#244;n h&#7885;c</button>
+                <a class="btn btn-outline-dark" asp-action="Index">H&#7911;y</a>
+            </div>
+        </form>
+
+        <aside class="form-side-note">
+            <span class="section-kicker">G&#7906;I &#221;</span>
+            <h2>C&#225;ch &#273;&#7863;t th&#244;ng tin</h2>
+            <ul class="feature-list">
+                <li>M&#227; m&#244;n n&#234;n ng&#7855;n, nh&#7845;t qu&#225;n v&#224; kh&#244;ng tr&#249;ng.</li>
+                <li>T&#234;n m&#244;n n&#234;n d&#7877; hi&#7875;u &#273;&#7875; th&#237; sinh nh&#7853;n ra nhanh.</li>
+                <li>M&#244; t&#7843; n&#234;n ghi ng&#7855;n g&#7885;n v&#7873; ph&#7841;m vi c&#226;u h&#7887;i ho&#7863;c m&#7909;c ti&#234;u &#244;n t&#7853;p.</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

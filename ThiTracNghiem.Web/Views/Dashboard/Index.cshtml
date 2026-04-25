@@ -1,0 +1,192 @@
+@model ThiTracNghiem.Web.Models.Dashboard.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="hero-subpanel mb-4">
+    <div class="hero-subpanel-grid">
+        <div>
+            <span class="eyebrow">DASHBOARD</span>
+            <h1 class="display-subtitle">Xin chào, @Model.DisplayName</h1>
+            <p class="lead-copy mb-0">
+                Vai trò hiện tại: <strong>@Model.Role</strong>.
+        @if (Model.Role == RoleNames.Student)
+        {
+                <text>Chọn kỳ thi phù hợp và bắt đầu làm bài trực tiếp trên web.</text>
+        }
+        else
+        {
+                <text>Theo dõi nhanh môn học, câu hỏi và kỳ thi đang quản lý.</text>
+        }
+            </p>
+        </div>
+        <div class="hero-aside">
+            <span class="hero-aside-label">Trạng thái phiên</span>
+            <strong>@(User.Identity?.IsAuthenticated == true ? "Đã đăng nhập" : "Chưa đăng nhập")</strong>
+            <span>Tất cả khu vực hiển thị theo đúng vai trò hiện tại.</span>
+        </div>
+    </div>
+</section>
+
+@if (Model.Role == RoleNames.Student)
+{
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="content-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <span class="section-kicker">KỲ THI KHẢ DỤNG</span>
+                        <h2 class="h4 mb-0">Danh sách có thể dự thi</h2>
+                    </div>
+                    <span class="pill-label">@Model.SessionCount kỳ thi</span>
+                </div>
+
+                @if (Model.AvailableSessions.Count == 0)
+                {
+                    <p class="text-secondary mb-0">Hiện chưa có kỳ thi nào mở trong thời gian hiện tại.</p>
+                }
+                else
+                {
+                    <div class="stack-list">
+                        @foreach (var item in Model.AvailableSessions)
+                        {
+                            <article class="stack-item stack-item-rich">
+                                <div>
+                                    <div class="stack-meta">
+                                        <span class="mini-kicker">ĐANG MỞ</span>
+                                        <span>@item.AssemblyMode.ToDisplayText()</span>
+                                    </div>
+                                    <strong>@item.Title</strong>
+                                    <p class="mb-1 text-secondary">@item.Subject?.Name</p>
+                                    <small class="text-secondary">
+                                        @item.AssemblyMode.ToDisplayText() • @item.DurationMinutes phút • đóng lúc @item.EndsAt.ToString("dd/MM/yyyy HH:mm")
+                                    </small>
+                                </div>
+                                <form asp-controller="Exams" asp-action="Start" method="post">
+                                    <input type="hidden" name="sessionId" value="@item.Id" />
+                                    <button type="submit" class="btn btn-accent btn-sm">Bắt đầu thi</button>
+                                </form>
+                            </article>
+                        }
+                    </div>
+                }
+            </section>
+        </div>
+        <div class="col-lg-5">
+            <section class="content-card h-100">
+                <span class="section-kicker">LỊCH SỬ</span>
+                <h2 class="h4">Bài thi gần đây</h2>
+
+                @if (Model.RecentAttempts.Count == 0)
+                {
+                    <p class="text-secondary mb-0">Bạn chưa có bài thi nào.</p>
+                }
+                else
+                {
+                    <div class="stack-list">
+                        @foreach (var item in Model.RecentAttempts)
+                        {
+                            <a class="stack-item stack-link" asp-controller="Exams" asp-action="Result" asp-route-attemptId="@item.Id">
+                                <div>
+                                    <div class="stack-meta">
+                                        <span class="mini-kicker">LỊCH SỬ</span>
+                                        <span>@item.Status.ToDisplayText()</span>
+                                    </div>
+                                    <strong>@item.ExamSession?.Title</strong>
+                                    <p class="mb-1 text-secondary">@item.ExamSession?.Subject?.Name</p>
+                                    <small class="text-secondary">@item.Status.ToDisplayText() • @item.StartedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                                </div>
+                                <span class="score-pill">@item.FinalScore / @item.TotalPossibleScore</span>
+                            </a>
+                        }
+                    </div>
+                }
+            </section>
+        </div>
+    </div>
+}
+else
+{
+    <div class="metrics-grid mb-4">
+        <article class="metric-card">
+            <strong>@Model.SubjectCount</strong>
+            <span>Môn học</span>
+        </article>
+        <article class="metric-card">
+            <strong>@Model.QuestionCount</strong>
+            <span>Câu hỏi</span>
+        </article>
+        <article class="metric-card">
+            <strong>@Model.SessionCount</strong>
+            <span>Kỳ thi</span>
+        </article>
+        @if (Model.Role == RoleNames.Admin)
+        {
+            <article class="metric-card">
+                <strong>@Model.UserCount</strong>
+                <span>Tài khoản</span>
+            </article>
+        }
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <section class="content-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <span class="section-kicker">MÔN HỌC</span>
+                        <h2 class="h4 mb-0">Danh sách đang quản lý</h2>
+                    </div>
+                    <a class="btn btn-outline-dark btn-sm" asp-controller="Subjects" asp-action="Create">Thêm môn</a>
+                </div>
+
+                <div class="stack-list">
+                    @foreach (var subject in Model.ManagedSubjects)
+                    {
+                        <a class="stack-item stack-link" asp-controller="Subjects" asp-action="Details" asp-route-id="@subject.Id">
+                            <div>
+                                <div class="stack-meta">
+                                    <span class="mini-kicker">MÔN HỌC</span>
+                                    <span>@subject.Code</span>
+                                </div>
+                                <strong>@subject.Name</strong>
+                            </div>
+                            <span class="badge rounded-pill text-bg-light">@((subject.IsActive) ? "Kích hoạt" : "Ẩn")</span>
+                        </a>
+                    }
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="content-card h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <span class="section-kicker">KỲ THI</span>
+                        <h2 class="h4 mb-0">Kỳ thi gần nhất</h2>
+                    </div>
+                    <a class="btn btn-outline-dark btn-sm" asp-controller="ExamSessions" asp-action="Create">Tạo kỳ thi</a>
+                </div>
+
+                <div class="stack-list">
+                    @foreach (var session in Model.ManagedSessions)
+                    {
+                        <a class="stack-item stack-link" asp-controller="ExamSessions" asp-action="Details" asp-route-id="@session.Id">
+                            <div>
+                                <div class="stack-meta">
+                                    <span class="mini-kicker">KỲ THI</span>
+                                    <span>@session.AssemblyMode.ToDisplayText()</span>
+                                </div>
+                                <strong>@session.Title</strong>
+                                <p class="mb-1 text-secondary">@session.Subject?.Name</p>
+                                <small class="text-secondary">@session.AssemblyMode.ToDisplayText() • @session.DurationMinutes phút</small>
+                            </div>
+                            <span class="badge rounded-pill @(session.IsPublished ? "text-bg-success" : "text-bg-secondary")">
+                                @(session.IsPublished ? "Đang mở" : "Nháp")
+                            </span>
+                        </a>
+                    }
+                </div>
+            </section>
+        </div>
+    </div>
+}

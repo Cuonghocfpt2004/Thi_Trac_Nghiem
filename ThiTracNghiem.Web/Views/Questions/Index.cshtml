@@ -1,0 +1,65 @@
+@model IReadOnlyList<Question>
+@{
+    ViewData["Title"] = "C&#226;u h&#7887;i";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">NG&#194;N H&#192;NG C&#194;U H&#7886;I</span>
+        <h1>Qu&#7843;n l&#253; c&#226;u h&#7887;i</h1>
+        <p>Duy tr&#236; c&#226;u h&#7887;i r&#245; n&#7897;i dung, d&#7877; l&#7885;c theo m&#244;n v&#224; d&#7877; ch&#7885;n khi c&#7845;u h&#236;nh k&#7923; thi.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-accent" asp-action="Create">Th&#234;m c&#226;u h&#7887;i</a>
+    </div>
+</section>
+
+<section class="filter-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">L&#7885;c theo m&#244;n</label>
+            <select name="subjectId" class="form-select" asp-items="ViewBag.SubjectOptions">
+                <option value="">-- T&#7845;t c&#7843; m&#244;n --</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-outline-dark w-100">L&#7885;c</button>
+        </div>
+    </form>
+</section>
+
+<section class="content-card">
+    <div class="data-toolbar">
+        <div>
+            <strong>@Model.Count c&#226;u h&#7887;i</strong>
+            <span>Theo d&#245;i nhanh n&#7897;i dung, lo&#7841;i c&#226;u h&#7887;i v&#224; s&#7889; &#273;i&#7875;m.</span>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>M&#244;n h&#7885;c</th>
+                    <th>N&#7897;i dung</th>
+                    <th>Lo&#7841;i</th>
+                    <th>&#272;i&#7875;m</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Subject?.Name</td>
+                        <td>@item.Content</td>
+                        <td>@item.Type.ToDisplayText()</td>
+                        <td>@item.Points</td>
+                        <td class="text-end">
+                            <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@item.Id">S&#7917;a</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,57 @@
+@model IReadOnlyList<AppUser>
+@{
+    ViewData["Title"] = "T&#224;i kho&#7843;n";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">QU&#7842;N TR&#7882; NG&#431;&#7900;I D&#217;NG</span>
+        <h1>T&#224;i kho&#7843;n h&#7879; th&#7889;ng</h1>
+        <p>Danh s&#225;ch n&#224;y t&#7853;p trung v&#224;o vai tr&#242;, tr&#7841;ng th&#225;i v&#224; kh&#7843; n&#259;ng ch&#7881;nh s&#7917;a nhanh thay v&#236; hi&#7875;n th&#7883; d&#224;n tr&#7843;i.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-accent" asp-action="Create">T&#7841;o t&#224;i kho&#7843;n</a>
+    </div>
+</section>
+
+<section class="content-card">
+    <div class="data-toolbar">
+        <div>
+            <strong>@Model.Count t&#224;i kho&#7843;n</strong>
+            <span>Quan s&#225;t nhanh t&#236;nh tr&#7841;ng ho&#7841;t &#273;&#7897;ng v&#224; vai tr&#242; hi&#7879;n t&#7841;i.</span>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>T&#234;n &#273;&#259;ng nh&#7853;p</th>
+                    <th>H&#7885; t&#234;n</th>
+                    <th>Email</th>
+                    <th>Vai tr&#242;</th>
+                    <th>Tr&#7841;ng th&#225;i</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.Username</td>
+                        <td>@user.FullName</td>
+                        <td>@user.Email</td>
+                        <td>@user.Role</td>
+                        <td>
+                            <span class="badge rounded-pill @(user.IsActive ? "text-bg-success" : "text-bg-secondary")">
+                                @(user.IsActive ? "Ho&#7841;t &#273;&#7897;ng" : "Kh&#243;a")
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@user.Id">S&#7917;a</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,82 @@
+@model ThiTracNghiem.Web.Models.Users.UserFormViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "S&#7917;a t&#224;i kho&#7843;n" : "T&#7841;o t&#224;i kho&#7843;n";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">QU&#7842;N TR&#7882; NG&#431;&#7900;I D&#217;NG</span>
+        <h1>@Html.Raw(ViewData["Title"])</h1>
+        <p>Gi&#7919; form ng&#7855;n, r&#245; v&#224; t&#225;ch nh&#243;m th&#244;ng tin quan tr&#7885;ng gi&#250;p thao t&#225;c nhanh h&#417;n.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-outline-dark" asp-action="Index">Quay l&#7841;i</a>
+    </div>
+</section>
+
+<section class="form-shell">
+    <div class="form-shell-grid">
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Username" class="form-label">T&#234;n &#273;&#259;ng nh&#7853;p</label>
+                    <input asp-for="Username" class="form-control" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="FullName" class="form-label">H&#7885; t&#234;n</label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Role" class="form-label">Vai tr&#242;</label>
+                    <select asp-for="Role" class="form-select" asp-items="ViewBag.RoleOptions"></select>
+                    <span asp-validation-for="Role" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Password" class="form-label">M&#7853;t kh&#7849;u</label>
+                    <input asp-for="Password" class="form-control" />
+                    @if (isEdit)
+                    {
+                        <small class="tiny-note">&#272;&#7875; tr&#7889;ng n&#7871;u kh&#244;ng mu&#7889;n &#273;&#7893;i m&#7853;t kh&#7849;u.</small>
+                    }
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label">T&#224;i kho&#7843;n ho&#7841;t &#273;&#7897;ng</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-accent">L&#432;u t&#224;i kho&#7843;n</button>
+                <a class="btn btn-outline-dark" asp-action="Index">H&#7911;y</a>
+            </div>
+        </form>
+
+        <aside class="form-side-note">
+            <span class="section-kicker">G&#7906;I &#221;</span>
+            <h2>Nh&#7919;ng g&#236; n&#234;n ki&#7875;m tra</h2>
+            <ul class="feature-list">
+                <li>T&#234;n &#273;&#259;ng nh&#7853;p ng&#7855;n, d&#7877; nh&#7899; v&#224; kh&#244;ng tr&#249;ng.</li>
+                <li>Ch&#7885;n &#273;&#250;ng vai tr&#242; &#273;&#7875; menu hi&#7875;n th&#7883; ch&#237;nh x&#225;c.</li>
+                <li>N&#7871;u s&#7917;a ng&#432;&#7901;i d&#249;ng c&#361;, ch&#7881; nh&#7853;p m&#7853;t kh&#7849;u m&#7899;i khi th&#7921;c s&#7921; c&#7847;n.</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

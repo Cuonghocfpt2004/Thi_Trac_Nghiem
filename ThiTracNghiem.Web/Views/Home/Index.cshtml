@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "Trang chu";
+}
+
+<section class="hero-panel mb-4">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+            <div class="hero-badges">
+                <span class="eyebrow">HE THONG THI TRUC TUYEN</span>
+                <span class="hero-chip">quan ly tap trung</span>
+                <span class="hero-chip">lam bai nhanh</span>
+            </div>
+            <h1 class="display-title">Khong gian thi cu gon, ro va de thao tac cho ca quan tri lan thi sinh.</h1>
+            <p class="lead-copy">
+                He thong ho tro quan ly mon hoc, ngan hang cau hoi, sinh de ngau nhien theo so cau hoac tong diem,
+                dang nhap theo tai khoan va cham diem tu dong cho ca cau trac nghiem lan cau tu nhap dap an.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-accent" asp-controller="Dashboard" asp-action="Index">Vao dashboard</a>
+                }
+                else
+                {
+                    <a class="btn btn-accent" asp-controller="Account" asp-action="Login">Dang nhap he thong</a>
+                }
+                <a class="btn btn-outline-dark" href="#feature-overview">Xem pham vi chuc nang</a>
+            </div>
+            <div class="hero-points mt-4">
+                <div>
+                    <strong>Ngan hang cau hoi</strong>
+                    <span>To chuc theo tung mon va tung ky thi</span>
+                </div>
+                <div>
+                    <strong>Sinh de linh hoat</strong>
+                    <span>Chon theo so cau hoac tong diem muc tieu</span>
+                </div>
+                <div>
+                    <strong>Cham diem tu dong</strong>
+                    <span>Ho tro ca cau chon dap an va tu nhap</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="metrics-grid home-metrics">
+                <article class="metric-card">
+                    <strong>@ViewBag.SubjectCount</strong>
+                    <span>Mon hoc dang kich hoat</span>
+                </article>
+                <article class="metric-card">
+                    <strong>@ViewBag.QuestionCount</strong>
+                    <span>Cau hoi co san</span>
+                </article>
+                <article class="metric-card">
+                    <strong>@ViewBag.ExamSessionCount</strong>
+                    <span>Ky thi da cong khai</span>
+                </article>
+                <article class="metric-card metric-card-accent">
+                    <span class="metric-label">Trong tam trai nghiem</span>
+                    <strong>Ro vai tro, it thao tac thua</strong>
+                    <p>Moi man hinh chinh deu uu tien hanh dong quan trong nhat cua nguoi dung hien tai.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4" id="feature-overview">
+    <div class="col-lg-4">
+        <article class="content-card h-100">
+            <span class="section-kicker">1. Quan tri</span>
+            <h2>Quan ly mon hoc va ngan hang cau hoi</h2>
+            <p>Admin hoac giang vien co the them, sua mon thi, tao cau hoi trac nghiem hoac cau hoi tu nhap dap an trong mot luong tap trung.</p>
+            <ul class="feature-list">
+                <li>Phan quyen ro cho admin, teacher, student</li>
+                <li>Bieu mau co validate va anti-forgery token</li>
+                <li>Ngan hang cau hoi gan theo tung mon hoc</li>
+            </ul>
+        </article>
+    </div>
+    <div class="col-lg-4">
+        <article class="content-card h-100">
+            <span class="section-kicker">2. Nghiep vu thi</span>
+            <h2>Sinh de ngau nhien theo dung tieu chi</h2>
+            <p>De thi duoc tao theo tung ky thi, co the sinh theo so luong cau hoac theo tong diem muc tieu.</p>
+            <ul class="feature-list">
+                <li>Dao thu tu dap an de giam hoc thuoc</li>
+                <li>Giu snapshot cau hoi trong moi lan lam bai</li>
+                <li>Mot tai khoan co lich su va ket qua rieng</li>
+            </ul>
+        </article>
+    </div>
+    <div class="col-lg-4">
+        <article class="content-card h-100">
+            <span class="section-kicker">3. Van hanh</span>
+            <h2>Responsive, an toan va de kiem thu</h2>
+            <p>Du lieu mau co san, xac thuc theo tai khoan va giao dien toi uu cho ca desktop lan mobile de trinh bay bai tap mach lac hon.</p>
+            <ul class="feature-list">
+                <li>Cookie auth va HttpOnly session</li>
+                <li>Chong CSRF cho toan bo form POST</li>
+                <li>Chay ngay sau khi restore va build</li>
+            </ul>
+        </article>
+    </div>
+</section>

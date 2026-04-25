@@ -1,0 +1,105 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Thi Trac Nghiem</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ThiTracNghiem.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-shell">
+        <nav class="navbar navbar-expand-lg app-navbar">
+            <div class="container-xxl">
+                <a class="navbar-brand brand-lockup" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">TT</span>
+                    <span>
+                        <strong>Thi Trac Nghiem</strong>
+                        <small>nen tang thi truc tuyen</small>
+                    </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#appNav" aria-controls="appNav" aria-expanded="false" aria-label="Menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="appNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" ? "active" : null)" asp-controller="Home" asp-action="Index">Trang chu</a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Dashboard" ? "active" : null)" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                            </li>
+                        }
+                        @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Subjects" ? "active" : null)" asp-controller="Subjects" asp-action="Index">Mon hoc</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Questions" ? "active" : null)" asp-controller="Questions" asp-action="Index">Cau hoi</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "ExamSessions" ? "active" : null)" asp-controller="ExamSessions" asp-action="Index">Ky thi</a>
+                            </li>
+                        }
+                        @if (User.IsInRole(RoleNames.Admin))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Users" ? "active" : null)" asp-controller="Users" asp-action="Index">Tai khoan</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="pill-label">@User.GetFullName()</span>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="mb-0">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Dang xuat</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-light btn-sm" asp-controller="Account" asp-action="Login">Dang nhap</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-background">
+        <main class="container-xxl py-4 py-lg-5">
+            @if (TempData["SuccessMessage"] is string successMessage)
+            {
+                <div class="alert alert-success alert-soft" role="alert">@successMessage</div>
+            }
+
+            @if (TempData["ErrorMessage"] is string errorMessage)
+            {
+                <div class="alert alert-danger alert-soft" role="alert">@errorMessage</div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-note">
+        <div class="container-xxl">
+            Giao dien toi uu cho quan tri vien, giang vien va thi sinh voi luong thao tac ro rang, ngan gon va de theo doi.
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

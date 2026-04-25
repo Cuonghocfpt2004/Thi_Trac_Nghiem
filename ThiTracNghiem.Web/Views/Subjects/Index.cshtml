@@ -1,0 +1,57 @@
+@model IReadOnlyList<Subject>
+@{
+    ViewData["Title"] = "M&#244;n h&#7885;c";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">QU&#7842;N L&#221; M&#212;N H&#7884;C</span>
+        <h1>Danh s&#225;ch m&#244;n thi</h1>
+        <p>M&#7895;i m&#244;n h&#7885;c &#273;&#243;ng vai tr&#242; l&#224; tr&#7909;c d&#7885;c cho c&#226;u h&#7887;i, k&#7923; thi v&#224; ph&#226;n c&#244;ng ph&#7909; tr&#225;ch.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-accent" asp-action="Create">Th&#234;m m&#244;n</a>
+    </div>
+</section>
+
+<section class="content-card">
+    <div class="data-toolbar">
+        <div>
+            <strong>@Model.Count m&#244;n h&#7885;c</strong>
+            <span>Quan s&#225;t nhanh ng&#432;&#7901;i ph&#7909; tr&#225;ch, s&#7889; c&#226;u h&#7887;i v&#224; s&#7889; k&#7923; thi.</span>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>M&#227; m&#244;n</th>
+                    <th>T&#234;n m&#244;n</th>
+                    <th>Ph&#7909; tr&#225;ch</th>
+                    <th>C&#226;u h&#7887;i</th>
+                    <th>K&#7923; thi</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Code</td>
+                        <td>
+                            <strong>@item.Name</strong>
+                            <div class="text-secondary small">@item.Description</div>
+                        </td>
+                        <td>@item.ManagerUser?.FullName</td>
+                        <td>@item.Questions.Count</td>
+                        <td>@item.ExamSessions.Count</td>
+                        <td class="text-end">
+                            <a class="btn btn-outline-dark btn-sm" asp-action="Details" asp-route-id="@item.Id">Chi ti&#7871;t</a>
+                            <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@item.Id">S&#7917;a</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
