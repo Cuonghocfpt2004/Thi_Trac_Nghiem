@@ -1,32 +1,32 @@
-@model ThiTracNghiem.Web.Models.Exams.TakeExamViewModel
+﻿@model ThiTracNghiem.Web.Models.Exams.TakeExamViewModel
 @{
-    ViewData["Title"] = "Làm bài thi";
+    ViewData["Title"] = "LÃ m bÃ i thi";
 }
 
 <section class="page-heading">
     <div>
-        <span class="section-kicker">LÀM BÀI THI</span>
+        <span class="section-kicker">LÃ€M BÃ€I THI</span>
         <h1>@Model.SessionTitle</h1>
-        <p class="text-secondary mb-0">@Model.SubjectName • bắt đầu lúc @Model.StartedAt.ToString("dd/MM/yyyy HH:mm")</p>
+        <p class="text-secondary mb-0">@Model.SubjectName â€¢ báº¯t Ä‘áº§u lÃºc @Model.StartedAt.ToString("dd/MM/yyyy HH:mm")</p>
     </div>
     <div class="timer-box">
-        <span>Thời gian còn lại</span>
+        <span>Thá»i gian cÃ²n láº¡i</span>
         <strong id="countdown">@TimeSpan.FromSeconds(Model.RemainingSeconds).ToString(@"hh\:mm\:ss")</strong>
     </div>
 </section>
 
 <section class="exam-summary-bar mb-4">
     <article>
-        <span>Tổng số câu</span>
+        <span>Tá»•ng sá»‘ cÃ¢u</span>
         <strong>@Model.Questions.Count</strong>
     </article>
     <article>
-        <span>Hình thức</span>
-        <strong>Ngẫu nhiên theo cấu hình</strong>
+        <span>HÃ¬nh thá»©c</span>
+        <strong>Ngáº«u nhiÃªn theo cáº¥u hÃ¬nh</strong>
     </article>
     <article>
-        <span>Nhắc nhở</span>
-        <strong>Bài sẽ tự nộp khi hết giờ</strong>
+        <span>Nháº¯c nhá»Ÿ</span>
+        <strong>BÃ i sáº½ tá»± ná»™p khi háº¿t giá»</strong>
     </article>
 </section>
 
@@ -40,10 +40,10 @@
                 <input asp-for="Questions[index].AttemptQuestionId" type="hidden" value="@question.AttemptQuestionId" />
                 <div class="question-card-head">
                     <div>
-                        <span class="mini-kicker">CÂU @question.DisplayOrder</span>
+                        <span class="mini-kicker">CÃ‚U @question.DisplayOrder</span>
                         <h2 class="h5 mb-0 mt-2">@question.Prompt</h2>
                     </div>
-                    <span class="pill-label">@question.Points điểm</span>
+                    <span class="pill-label">@question.Points Ä‘iá»ƒm</span>
                 </div>
 
                 @if (question.Type == QuestionType.MultipleChoice)
@@ -60,7 +60,7 @@
                 }
                 else
                 {
-                    <label class="form-label">Nhập đáp án của bạn</label>
+                    <label class="form-label">Nháº­p Ä‘Ã¡p Ã¡n cá»§a báº¡n</label>
                     <input asp-for="Questions[index].AnswerText" class="form-control" />
                 }
             </section>
@@ -69,8 +69,8 @@
 
     <div class="sticky-submit">
         <div class="submit-bar">
-            <span>Kiểm tra lại đáp án trước khi nộp.</span>
-            <button type="submit" class="btn btn-accent btn-lg">Nộp bài</button>
+            <span>Kiá»ƒm tra láº¡i Ä‘Ã¡p Ã¡n trÆ°á»›c khi ná»™p.</span>
+            <button type="submit" class="btn btn-accent btn-lg">Ná»™p bÃ i</button>
         </div>
     </div>
 </form>
@@ -101,3 +101,4 @@
         })();
     </script>
 }
+

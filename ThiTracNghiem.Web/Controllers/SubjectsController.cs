@@ -12,7 +12,7 @@ namespace ThiTracNghiem.Web.Controllers;
 [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
 public class SubjectsController(ApplicationDbContext dbContext) : Controller
 {
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int page = 1, int pageSize = 10)
     {
         var currentUserId = User.GetUserId();
         if (currentUserId is null)
@@ -31,9 +31,20 @@ public class SubjectsController(ApplicationDbContext dbContext) : Controller
             query = query.Where(x => x.ManagerUserId == currentUserId);
         }
 
+        var totalItems = await query.CountAsync();
+        var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
         var subjects = await query
             .OrderBy(x => x.Name)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync();
+
+        ViewBag.CurrentPage = page;
+        ViewBag.TotalPages = totalPages;
+        ViewBag.PageSize = pageSize;
+        ViewBag.HasPreviousPage = page > 1;
+        ViewBag.HasNextPage = page < totalPages;
 
         return View(subjects);
     }

@@ -1,40 +1,40 @@
-@model ThiTracNghiem.Web.Entities.ExamSession
+﻿@model ThiTracNghiem.Web.Entities.ExamSession
 @{
-    ViewData["Title"] = "Chi tiết kỳ thi";
+    ViewData["Title"] = "Chi tiáº¿t ká»³ thi";
 }
 
 <section class="page-heading">
     <div>
-        <span class="section-kicker">CHI TIẾT KỲ THI</span>
+        <span class="section-kicker">CHI TIáº¾T Ká»² THI</span>
         <h1>@Model.Title</h1>
         <p class="text-secondary mb-0">@Model.Description</p>
     </div>
     <div class="d-flex gap-2">
-        <a class="btn btn-outline-dark" asp-action="Edit" asp-route-id="@Model.Id">Sửa kỳ thi</a>
-        <a class="btn btn-accent" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Danh sách kỳ thi</a>
+        <a class="btn btn-outline-dark" asp-action="Edit" asp-route-id="@Model.Id">Sá»­a ká»³ thi</a>
+        <a class="btn btn-accent" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Danh sÃ¡ch ká»³ thi</a>
     </div>
 </section>
 
 <div class="row g-4">
     <div class="col-lg-4">
         <section class="content-card h-100">
-            <h2 class="h5">Thông tin chính</h2>
+            <h2 class="h5">ThÃ´ng tin chÃ­nh</h2>
             <dl class="info-list">
-                <div><dt>Môn học</dt><dd>@Model.Subject?.Name</dd></div>
-                <div><dt>Cách sinh đề</dt><dd>@Model.AssemblyMode.ToDisplayText()</dd></div>
-                <div><dt>Thời lượng</dt><dd>@Model.DurationMinutes phút</dd></div>
-                <div><dt>Bắt đầu</dt><dd>@Model.StartsAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
-                <div><dt>Kết thúc</dt><dd>@Model.EndsAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
-                <div><dt>Lượt thi</dt><dd>@Model.Attempts.Count</dd></div>
+                <div><dt>MÃ´n há»c</dt><dd>@Model.Subject?.Name</dd></div>
+                <div><dt>CÃ¡ch sinh Ä‘á»</dt><dd>@Model.AssemblyMode.ToDisplayText()</dd></div>
+                <div><dt>Thá»i lÆ°á»£ng</dt><dd>@Model.DurationMinutes phÃºt</dd></div>
+                <div><dt>Báº¯t Ä‘áº§u</dt><dd>@Model.StartsAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
+                <div><dt>Káº¿t thÃºc</dt><dd>@Model.EndsAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
+                <div><dt>LÆ°á»£t thi</dt><dd>@Model.Attempts.Count</dd></div>
             </dl>
         </section>
     </div>
     <div class="col-lg-8">
         <section class="content-card">
-            <h2 class="h5 mb-3">Lịch sử thí sinh đã thi</h2>
+            <h2 class="h5 mb-3">Lá»‹ch sá»­ thÃ­ sinh Ä‘Ã£ thi</h2>
             @if (Model.Attempts.Count == 0)
             {
-                <p class="text-secondary mb-0">Chưa có thí sinh nào dự thi kỳ thi này.</p>
+                <p class="text-secondary mb-0">ChÆ°a cÃ³ thÃ­ sinh nÃ o dá»± thi ká»³ thi nÃ y.</p>
             }
             else
             {
@@ -42,10 +42,10 @@
                     <table class="table align-middle">
                         <thead>
                             <tr>
-                                <th>Thí sinh</th>
-                                <th>Bắt đầu</th>
-                                <th>Trạng thái</th>
-                                <th>Điểm</th>
+                                <th>ThÃ­ sinh</th>
+                                <th>Báº¯t Ä‘áº§u</th>
+                                <th>Tráº¡ng thÃ¡i</th>
+                                <th>Äiá»ƒm</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -65,3 +65,4 @@
         </section>
     </div>
 </div>
+

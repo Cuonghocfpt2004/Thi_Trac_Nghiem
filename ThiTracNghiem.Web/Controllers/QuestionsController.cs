@@ -12,7 +12,7 @@ namespace ThiTracNghiem.Web.Controllers;
 [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
 public class QuestionsController(ApplicationDbContext dbContext) : Controller
 {
-    public async Task<IActionResult> Index(int? subjectId)
+    public async Task<IActionResult> Index(int? subjectId, int page = 1, int pageSize = 10)
     {
         await PopulateSubjectOptionsAsync(subjectId);
 
@@ -28,10 +28,22 @@ public class QuestionsController(ApplicationDbContext dbContext) : Controller
             query = query.Where(x => x.SubjectId == subjectId.Value);
         }
 
+        var totalItems = await query.CountAsync();
+        var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
         var questions = await query
             .OrderBy(x => x.Subject!.Name)
             .ThenByDescending(x => x.CreatedAt)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync();
+
+        ViewBag.CurrentPage = page;
+        ViewBag.TotalPages = totalPages;
+        ViewBag.PageSize = pageSize;
+        ViewBag.HasPreviousPage = page > 1;
+        ViewBag.HasNextPage = page < totalPages;
+        ViewBag.SubjectId = subjectId;
 
         return View(questions);
     }

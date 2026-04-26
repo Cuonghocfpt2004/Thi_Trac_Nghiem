@@ -1,170 +1,100 @@
-# Thi Trac Nghiem Online
+# Thi Trắc Nghiệm Online
 
-Project ASP.NET Core MVC cho bài tập lớn môn Lập trình Web, triển khai theo đề bài:
+Project ASP.NET Core MVC cho bài tập lớn môn Lập trình Web.
 
-- Thi trắc nghiệm trực tuyến
-- Sinh đề ngẫu nhiên theo số câu hoặc tổng điểm
-- Quản lý môn học, câu hỏi, kỳ thi
-- Đăng nhập theo tài khoản
-- Phân quyền `Admin`, `Teacher`, `Student`
-- SQL Server / LocalDB
+## 1. Đề tài đã đáp ứng
 
-## 1. Cong nghe
+Hệ thống hiện đã bao phủ các yêu cầu cốt lõi của đề bài:
 
-- .NET SDK: `10.0`
-- Web framework: `ASP.NET Core MVC`
-- ORM: `Entity Framework Core SQL Server`
-- Database: `SQL Server LocalDB` mặc định
-- UI: Razor Views + Bootstrap + custom CSS
-
-## 2. Cau truc chinh
-
-- `ThiTracNghiem.Web/Controllers`: Controller cho auth, dashboard, quản trị và làm bài
-- `ThiTracNghiem.Web/Data`: `ApplicationDbContext`, seed dữ liệu mẫu
-- `ThiTracNghiem.Web/Entities`: Entity hệ thống
-- `ThiTracNghiem.Web/Models`: ViewModel cho form và màn hình
-- `ThiTracNghiem.Web/Services`: Logic sinh đề thi
-- `ThiTracNghiem.Web/Views`: Razor views
-
-## 3. Chuc nang da lam
-
-- Đăng nhập bằng cookie auth
-- Phân quyền admin, giảng viên, thí sinh
-- Quản lý tài khoản
-- Quản lý môn học
-- Quản lý ngân hàng câu hỏi
+- Thi trắc nghiệm trực tuyến bằng tài khoản đăng nhập riêng cho thí sinh.
 - Hỗ trợ 2 loại câu hỏi:
-  - Trắc nghiệm chọn đáp án
-  - Tự nhập đáp án ngắn
-- Quản lý kỳ thi
-- Sinh đề theo:
-  - Số câu mục tiêu
-  - Tổng điểm mục tiêu
-- Đảo thứ tự đáp án khi sinh đề
-- Mỗi thí sinh có attempt riêng
-- Chấm điểm tự động
-- Xem kết quả chi tiết sau khi nộp bài
+  - Trắc nghiệm chọn đáp án.
+  - Tự nhập đáp án ngắn.
+- Sinh đề ngẫu nhiên theo:
+  - Số câu mục tiêu.
+  - Tổng điểm mục tiêu.
+- Quản lý môn học, ngân hàng câu hỏi và kỳ thi cho `Admin` và `Teacher`.
+- Chấm điểm tự động và xem lại kết quả chi tiết sau khi nộp bài.
 
-## 4. Du lieu mau seed san
+## 2. Công nghệ sử dụng
 
-Database được tạo và seed tự động ở lần chạy đầu tiên.
+- Nền tảng: `ASP.NET Core MVC` trên `.NET 10`
+- CSDL: `MS SQL Server` qua `Entity Framework Core SQL Server`
+- Giao diện: `Razor Views`, `Bootstrap`, `CSS tùy biến`
+- Xác thực: `Cookie Authentication`
 
-Tai khoan demo:
+## 3. Phân quyền
+
+- `Admin`
+  - Quản lý tài khoản.
+  - Quản lý toàn bộ môn học, câu hỏi, kỳ thi.
+- `Teacher`
+  - Quản lý các môn học mình phụ trách.
+  - Quản lý câu hỏi và kỳ thi thuộc các môn đó.
+- `Student`
+  - Xem kỳ thi đang mở.
+  - Bắt đầu thi, nộp bài, xem kết quả.
+
+## 4. Các chức năng chính
+
+- Đăng nhập và đăng xuất.
+- Dashboard theo vai trò.
+- Quản lý tài khoản.
+- Quản lý môn học.
+- Quản lý câu hỏi.
+- Quản lý kỳ thi.
+- Sinh đề tự động theo cấu hình.
+- Làm bài thi online có giới hạn thời gian.
+- Tự nộp khi hết giờ.
+- Chấm điểm tự động.
+- Xem lịch sử và kết quả bài làm.
+
+## 5. Bảo mật và yêu cầu kỹ thuật
+
+Project đã có các điểm thường được chấm trong bài tập lớn:
+
+- Phân quyền theo vai trò bằng `[Authorize]`.
+- Toàn bộ form `POST` được bảo vệ bởi `AutoValidateAntiforgeryToken`.
+- Mật khẩu được băm bằng `PasswordHasher`.
+- Truy cập dữ liệu được giới hạn theo vai trò và phạm vi môn học.
+- Giao diện responsive dựa trên Bootstrap.
+- Có cả kiểm tra client-side và server-side cho form.
+
+## 6. Dữ liệu mẫu
+
+Database được tạo và seed tự động khi chạy lần đầu.
+
+Tài khoản demo:
 
 - `admin / Admin@123`
-- `giangvien / Teacher@123`
-- `thisinh / Student@123`
+- `giangvien1 / Teacher@123`
+- `giangvien2 / Teacher@123`
+- `giangvien3 / Teacher@123`
+- `thisinh1 / Student@123`
 - `thisinh2 / Student@123`
 
-Mon va du lieu demo:
+Ngoài ra còn có thêm dữ liệu mẫu cho nhiều môn học, câu hỏi, kỳ thi và lịch sử bài làm.
 
-- `WEB101 - Lap trinh Web`
-- `DB201 - Co so du lieu`
-- Bộ câu hỏi mẫu cho `WEB101`
-- 2 kỳ thi mẫu:
-  - Sinh theo số câu
-  - Sinh theo tổng điểm
-
-## 5. Cach chay tu dau
-
-### Buoc 1: Kiem tra phan mem can co
-
-Bạn cần:
-
-- .NET SDK 10 trở lên
-- SQL Server LocalDB hoặc SQL Server thường
-
-### Buoc 2: Mo project
-
-```powershell
-cd c:\Users\Admin\OneDrive\Máy tính\SP_ALong\Thi_Trac_Nghiem
-```
-
-### Buoc 3: Restore package
+## 7. Cách chạy
 
 ```powershell
 dotnet restore .\ThiTracNghiem.Web\ThiTracNghiem.Web.csproj
-```
-
-### Buoc 4: Build
-
-```powershell
 dotnet build .\ThiTracNghiem.Web\ThiTracNghiem.Web.csproj
-```
-
-### Buoc 5: Run
-
-```powershell
 dotnet run --project .\ThiTracNghiem.Web\ThiTracNghiem.Web.csproj
 ```
 
-Khi chạy lần đầu:
+Connection string mặc định dùng SQL Server LocalDB trong [ThiTracNghiem.Web/appsettings.json](./ThiTracNghiem.Web/appsettings.json).
 
-- App sẽ dùng connection string trong `ThiTracNghiem.Web/appsettings.json`
-- EF Core sẽ `EnsureCreated()`
-- Dữ liệu mẫu sẽ được seed tự động
+## 8. Tài liệu trong repo
 
-## 6. Connection string mac dinh
+- [DOCUMENTATION.md](./DOCUMENTATION.md): mô tả hệ thống và checklist đối chiếu với đề bài.
+- [DATABASE_SQL_SERVER.md](./DATABASE_SQL_SERVER.md): hướng dẫn cấu hình SQL Server.
 
-File: `ThiTracNghiem.Web/appsettings.json`
+## 9. Lưu ý khi nộp bài
 
-```json
-"ConnectionStrings": {
-  "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=ThiTracNghiemDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
-}
-```
+Repo hiện đã sẵn sàng cho phần mã nguồn.
 
-## 7. Neu muon doi sang SQL Server khac
+Hai đầu việc nộp bài còn lại cần chuẩn bị ở bước đóng gói:
 
-Chỉ cần đổi `DefaultConnection`, ví dụ:
-
-```json
-"ConnectionStrings": {
-  "DefaultConnection": "Server=localhost;Database=ThiTracNghiemDb;User Id=sa;Password=YourPassword123!;TrustServerCertificate=True"
-}
-```
-
-Sau đó chạy lại:
-
-```powershell
-dotnet run --project .\ThiTracNghiem.Web\ThiTracNghiem.Web.csproj
-```
-
-Huong dan chi tiet hon nam o:
-
-- [DATABASE_SQL_SERVER.md](</c:/Users/Admin/OneDrive/Máy tính/SP_ALong/Thi_Trac_Nghiem/DATABASE_SQL_SERVER.md>)
-- [appsettings.SqlServer.example.json](</c:/Users/Admin/OneDrive/Máy tính/SP_ALong/Thi_Trac_Nghiem/ThiTracNghiem.Web/appsettings.SqlServer.example.json>)
-
-## 8. Luu y nghiep vu
-
-- Mỗi thí sinh chỉ có 1 lần thi cho mỗi kỳ thi
-- Nếu đang làm dở sẽ quay lại đúng attempt cũ
-- Nếu hết giờ, hệ thống tự chấm và chuyển trạng thái `Hết giờ`
-- Câu hỏi được snapshot vào attempt để tránh ảnh hưởng nếu ngân hàng câu hỏi bị sửa sau đó
-
-## 9. Bao mat co ban da ap dung
-
-- Cookie authentication
-- Role-based authorization
-- Anti-forgery token cho toàn bộ form POST
-- Không lưu mật khẩu thuần văn bản, dùng `PasswordHasher`
-- Hạn chế truy cập dữ liệu theo vai trò và chủ thể sở hữu
-
-## 10. Kiem tra da thuc hien
-
-Tôi đã xác nhận:
-
-- `dotnet build` chạy thành công
-- Project biên dịch sạch lỗi C# và Razor
-- App khởi động được bằng `dotnet run`
-- EF Core tự tạo database `ThiTracNghiemDb`
-- Seed dữ liệu mẫu chạy thành công
-- Trang chủ trả về `HTTP 200`
-
-Bạn chỉ cần chạy lại trên máy bằng:
-
-```powershell
-dotnet run --project .\ThiTracNghiem.Web\ThiTracNghiem.Web.csproj
-```
-
-Sau đó đăng nhập bằng các tài khoản mẫu ở trên để kiểm thử từng vai trò.
+- Xuất báo cáo PDF theo mẫu của môn học.
+- Nén source code thành file ZIP để nộp.

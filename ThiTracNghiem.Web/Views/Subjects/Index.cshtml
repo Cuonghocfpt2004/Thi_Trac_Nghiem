@@ -1,35 +1,35 @@
-@model IReadOnlyList<Subject>
+﻿@model IReadOnlyList<Subject>
 @{
-    ViewData["Title"] = "M&#244;n h&#7885;c";
+    ViewData["Title"] = "Môn học";
 }
 
 <section class="page-heading">
     <div class="page-heading-copy">
-        <span class="section-kicker">QU&#7842;N L&#221; M&#212;N H&#7884;C</span>
-        <h1>Danh s&#225;ch m&#244;n thi</h1>
-        <p>M&#7895;i m&#244;n h&#7885;c &#273;&#243;ng vai tr&#242; l&#224; tr&#7909;c d&#7885;c cho c&#226;u h&#7887;i, k&#7923; thi v&#224; ph&#226;n c&#244;ng ph&#7909; tr&#225;ch.</p>
+        <span class="section-kicker">QUẢN LÝ MÔN HỌC</span>
+        <h1>Danh sách môn thi</h1>
+        <p>Mỗi môn học đóng vai trò là trục dọc cho câu hỏi, kỳ thi và phân công phụ trách.</p>
     </div>
     <div class="page-heading-actions">
-        <a class="btn btn-accent" asp-action="Create">Th&#234;m m&#244;n</a>
+        <a class="btn btn-accent" asp-action="Create">Thêm môn</a>
     </div>
 </section>
 
 <section class="content-card">
     <div class="data-toolbar">
         <div>
-            <strong>@Model.Count m&#244;n h&#7885;c</strong>
-            <span>Quan s&#225;t nhanh ng&#432;&#7901;i ph&#7909; tr&#225;ch, s&#7889; c&#226;u h&#7887;i v&#224; s&#7889; k&#7923; thi.</span>
+            <strong>@Model.Count môn học</strong>
+            <span>Quan sát nhanh người phụ trách, số câu hỏi và số kỳ thi.</span>
         </div>
     </div>
     <div class="table-responsive">
         <table class="table align-middle">
             <thead>
                 <tr>
-                    <th>M&#227; m&#244;n</th>
-                    <th>T&#234;n m&#244;n</th>
-                    <th>Ph&#7909; tr&#225;ch</th>
-                    <th>C&#226;u h&#7887;i</th>
-                    <th>K&#7923; thi</th>
+                    <th>Mã môn</th>
+                    <th>Tên môn</th>
+                    <th>Phụ trách</th>
+                    <th>Câu hỏi</th>
+                    <th>Kỳ thi</th>
                     <th></th>
                 </tr>
             </thead>
@@ -46,12 +46,74 @@
                         <td>@item.Questions.Count</td>
                         <td>@item.ExamSessions.Count</td>
                         <td class="text-end">
-                            <a class="btn btn-outline-dark btn-sm" asp-action="Details" asp-route-id="@item.Id">Chi ti&#7871;t</a>
-                            <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@item.Id">S&#7917;a</a>
+                            <a class="btn btn-outline-dark btn-sm" asp-action="Details" asp-route-id="@item.Id">Chi tiết</a>
+                            <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
                         </td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav aria-label="Phân trang môn học">
+            <ul class="pagination justify-content-center mt-4">
+                @if (ViewBag.HasPreviousPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.CurrentPage - 1)" asp-route-pageSize="@ViewBag.PageSize">
+                            <i class="bi bi-chevron-left"></i> Trước
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            <i class="bi bi-chevron-left"></i> Trước
+                        </span>
+                    </li>
+                }
+
+                @for (int i = Math.Max(1, ViewBag.CurrentPage - 2); i <= Math.Min(ViewBag.TotalPages, ViewBag.CurrentPage + 2); i++)
+                {
+                    if (i == ViewBag.CurrentPage)
+                    {
+                        <li class="page-item active">
+                            <span class="page-link">@i</span>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-pageSize="@ViewBag.PageSize">@i</a>
+                        </li>
+                    }
+                }
+
+                @if (ViewBag.HasNextPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.CurrentPage + 1)" asp-route-pageSize="@ViewBag.PageSize">
+                            Sau <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            Sau <i class="bi bi-chevron-right"></i>
+                        </span>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <div class="text-center mt-3 text-muted">
+            Trang @ViewBag.CurrentPage / @ViewBag.TotalPages (@Model.Count mục)
+        </div>
+    }
 </section>
+

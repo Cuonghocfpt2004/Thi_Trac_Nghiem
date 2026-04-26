@@ -1,40 +1,40 @@
-@model ThiTracNghiem.Web.Models.Exams.ExamResultViewModel
+﻿@model ThiTracNghiem.Web.Models.Exams.ExamResultViewModel
 @{
-    ViewData["Title"] = "Kết quả bài thi";
+    ViewData["Title"] = "Káº¿t quáº£ bÃ i thi";
 }
 
 <section class="page-heading">
     <div>
-        <span class="section-kicker">KẾT QUẢ BÀI THI</span>
+        <span class="section-kicker">Káº¾T QUáº¢ BÃ€I THI</span>
         <h1>@Model.SessionTitle</h1>
-        <p class="text-secondary mb-0">@Model.SubjectName • @Model.Status.ToDisplayText()</p>
+        <p class="text-secondary mb-0">@Model.SubjectName â€¢ @Model.Status.ToDisplayText()</p>
     </div>
     <div class="score-box">
-        <span>Điểm đạt được</span>
+        <span>Äiá»ƒm Ä‘áº¡t Ä‘Æ°á»£c</span>
         <strong>@Model.Score / @Model.TotalScore</strong>
     </div>
 </section>
 
 <section class="exam-summary-bar mb-4">
     <article>
-        <span>Bắt đầu</span>
+        <span>Báº¯t Ä‘áº§u</span>
         <strong>@Model.StartedAt.ToString("dd/MM/yyyy HH:mm")</strong>
     </article>
     <article>
-        <span>Nộp bài</span>
+        <span>Ná»™p bÃ i</span>
         <strong>@Model.SubmittedAt?.ToString("dd/MM/yyyy HH:mm")</strong>
     </article>
     <article>
-        <span>Điểm số</span>
+        <span>Äiá»ƒm sá»‘</span>
         <strong>@Model.Score / @Model.TotalScore</strong>
     </article>
 </section>
 
 <section class="content-card mb-4">
     <dl class="info-list">
-        <div><dt>Bắt đầu</dt><dd>@Model.StartedAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
-        <div><dt>Hết giờ</dt><dd>@Model.DueAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
-        <div><dt>Nộp bài</dt><dd>@Model.SubmittedAt?.ToString("dd/MM/yyyy HH:mm")</dd></div>
+        <div><dt>Báº¯t Ä‘áº§u</dt><dd>@Model.StartedAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
+        <div><dt>Háº¿t giá»</dt><dd>@Model.DueAt.ToString("dd/MM/yyyy HH:mm")</dd></div>
+        <div><dt>Ná»™p bÃ i</dt><dd>@Model.SubmittedAt?.ToString("dd/MM/yyyy HH:mm")</dd></div>
     </dl>
 </section>
 
@@ -44,11 +44,11 @@
         <section class="content-card question-card">
             <div class="question-card-head">
                 <div>
-                    <span class="mini-kicker">CÂU @item.DisplayOrder</span>
+                    <span class="mini-kicker">CÃ‚U @item.DisplayOrder</span>
                     <h2 class="h5 mt-2 mb-0">@item.Prompt</h2>
                 </div>
                 <span class="badge rounded-pill @(item.IsCorrect ? "text-bg-success" : "text-bg-danger")">
-                    @(item.IsCorrect ? "Đúng" : "Sai")
+                    @(item.IsCorrect ? "ÄÃºng" : "Sai")
                 </span>
             </div>
 
@@ -71,8 +71,8 @@
             }
             else
             {
-                <p class="mb-1 mt-3"><strong>Đáp án của bạn:</strong> @item.AnswerText</p>
-                <p class="mb-1"><strong>Đáp án đúng:</strong> @item.CorrectTextAnswer</p>
+                <p class="mb-1 mt-3"><strong>ÄÃ¡p Ã¡n cá»§a báº¡n:</strong> @item.AnswerText</p>
+                <p class="mb-1"><strong>ÄÃ¡p Ã¡n Ä‘Ãºng:</strong> @item.CorrectTextAnswer</p>
             }
 
             @if (!string.IsNullOrWhiteSpace(item.Explanation))
@@ -82,3 +82,4 @@
         </section>
     }
 </div>
+

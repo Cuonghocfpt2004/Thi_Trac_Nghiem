@@ -1,17 +1,17 @@
-@model ThiTracNghiem.Web.Models.ExamSessions.ExamSessionFormViewModel
+﻿@model ThiTracNghiem.Web.Models.ExamSessions.ExamSessionFormViewModel
 @{
     var isEdit = Model.Id.HasValue;
-    ViewData["Title"] = isEdit ? "S&#7917;a k&#7923; thi" : "T&#7841;o k&#7923; thi";
+    ViewData["Title"] = isEdit ? "Sửa kỳ thi" : "Tạo kỳ thi";
 }
 
 <section class="page-heading">
     <div class="page-heading-copy">
-        <span class="section-kicker">QU&#7842;N L&#221; K&#7922; THI</span>
+        <span class="section-kicker">QUẢN LÝ KỲ THI</span>
         <h1>@Html.Raw(ViewData["Title"])</h1>
-        <p>T&#7841;o c&#7845;u h&#236;nh k&#7923; thi v&#7899;i th&#7901;i gian, c&#225;ch sinh &#273;&#7873; v&#224; ph&#7841;m vi c&#244;ng khai r&#245; r&#224;ng.</p>
+        <p>Tạo cấu hình kỳ thi với thời gian, cách sinh đề và phạm vi công khai rõ ràng.</p>
     </div>
     <div class="page-heading-actions">
-        <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Quay l&#7841;i</a>
+        <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Quay lại</a>
     </div>
 </section>
 
@@ -23,79 +23,79 @@
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label asp-for="SubjectId" class="form-label">M&#244;n thi</label>
+                    <label asp-for="SubjectId" class="form-label">Môn thi</label>
                     <select asp-for="SubjectId" class="form-select" asp-items="ViewBag.SubjectOptions">
-                        <option value="">-- Ch&#7885;n m&#244;n --</option>
+                        <option value="">-- Chọn môn --</option>
                     </select>
                     <span asp-validation-for="SubjectId" class="text-danger"></span>
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="Title" class="form-label">T&#234;n k&#7923; thi</label>
+                    <label asp-for="Title" class="form-label">Tên kỳ thi</label>
                     <input asp-for="Title" class="form-control" />
                     <span asp-validation-for="Title" class="text-danger"></span>
                 </div>
                 <div class="col-12">
-                    <label asp-for="Description" class="form-label">M&#244; t&#7843;</label>
+                    <label asp-for="Description" class="form-label">Mô tả</label>
                     <textarea asp-for="Description" class="form-control" rows="3"></textarea>
                     <span asp-validation-for="Description" class="text-danger"></span>
                 </div>
                 <div class="col-md-4">
-                    <label asp-for="DurationMinutes" class="form-label">Th&#7901;i l&#432;&#7907;ng (ph&#250;t)</label>
+                    <label asp-for="DurationMinutes" class="form-label">Thời lượng (phút)</label>
                     <input asp-for="DurationMinutes" class="form-control" />
                     <span asp-validation-for="DurationMinutes" class="text-danger"></span>
                 </div>
                 <div class="col-md-4">
-                    <label asp-for="StartsAt" class="form-label">B&#7855;t &#273;&#7847;u</label>
+                    <label asp-for="StartsAt" class="form-label">Bắt đầu</label>
                     <input asp-for="StartsAt" class="form-control" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" />
                     <span asp-validation-for="StartsAt" class="text-danger"></span>
                 </div>
                 <div class="col-md-4">
-                    <label asp-for="EndsAt" class="form-label">K&#7871;t th&#250;c</label>
+                    <label asp-for="EndsAt" class="form-label">Kết thúc</label>
                     <input asp-for="EndsAt" class="form-control" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" />
                     <span asp-validation-for="EndsAt" class="text-danger"></span>
                 </div>
                 <div class="col-md-4">
-                    <label asp-for="AssemblyMode" class="form-label">C&#225;ch sinh &#273;&#7873;</label>
+                    <label asp-for="AssemblyMode" class="form-label">Cách sinh đề</label>
                     <select asp-for="AssemblyMode" class="form-select" asp-items="Html.GetEnumSelectList<ExamAssemblyMode>()"></select>
                     <span asp-validation-for="AssemblyMode" class="text-danger"></span>
                 </div>
                 <div class="col-md-4" data-question-count-block>
-                    <label asp-for="TargetQuestionCount" class="form-label">S&#7889; c&#226;u m&#7909;c ti&#234;u</label>
+                    <label asp-for="TargetQuestionCount" class="form-label">Số câu mục tiêu</label>
                     <input asp-for="TargetQuestionCount" class="form-control" />
                     <span asp-validation-for="TargetQuestionCount" class="text-danger"></span>
                 </div>
                 <div class="col-md-4" data-target-score-block>
-                    <label asp-for="TargetScore" class="form-label">T&#7893;ng &#273;i&#7875;m m&#7909;c ti&#234;u</label>
+                    <label asp-for="TargetScore" class="form-label">Tổng điểm mục tiêu</label>
                     <input asp-for="TargetScore" class="form-control" />
                     <span asp-validation-for="TargetScore" class="text-danger"></span>
                 </div>
                 <div class="col-md-6 d-flex align-items-end">
                     <div class="form-check form-switch">
                         <input asp-for="IsPublished" class="form-check-input" />
-                        <label asp-for="IsPublished" class="form-check-label">C&#244;ng khai cho th&#237; sinh</label>
+                        <label asp-for="IsPublished" class="form-check-label">Công khai cho thí sinh</label>
                     </div>
                 </div>
                 <div class="col-md-6 d-flex align-items-end">
                     <div class="form-check form-switch">
                         <input asp-for="RandomizeOptions" class="form-check-input" />
-                        <label asp-for="RandomizeOptions" class="form-check-label">&#272;&#7843;o th&#7913; t&#7921; &#273;&#225;p &#225;n</label>
+                        <label asp-for="RandomizeOptions" class="form-check-label">Đảo thứ tự đáp án</label>
                     </div>
                 </div>
             </div>
 
             <div class="button-row">
-                <button type="submit" class="btn btn-accent">L&#432;u k&#7923; thi</button>
-                <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">H&#7911;y</a>
+                <button type="submit" class="btn btn-accent">Lưu kỳ thi</button>
+                <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Hủy</a>
             </div>
         </form>
 
         <aside class="form-side-note">
-            <span class="section-kicker">G&#7906;I &#221;</span>
-            <h2>C&#225;ch c&#7845;u h&#236;nh hi&#7879;u qu&#7843;</h2>
+            <span class="section-kicker">GỢI Ý</span>
+            <h2>Cách cấu hình hiệu quả</h2>
             <ul class="feature-list">
-                <li>D&#249;ng sinh &#273;&#7873; theo s&#7889; c&#226;u khi mu&#7889;n m&#7895;i &#273;&#7873; c&#243; c&#249;ng &#273;&#7897; d&#224;i.</li>
-                <li>D&#249;ng sinh &#273;&#7873; theo t&#7893;ng &#273;i&#7875;m khi c&#7847;n c&#226;n b&#7857;ng m&#7913;c &#273;&#7897; kh&#243;.</li>
-                <li>N&#234;n &#273;&#7863;t th&#7901;i gian m&#7903; v&#224; &#273;&#243;ng thi r&#245; r&#224;ng &#273;&#7875; h&#7841;n ch&#7871; nh&#7847;m l&#7851;n.</li>
+                <li>Dùng sinh đề theo số câu khi muốn mỗi đề có cùng độ dài.</li>
+                <li>Dùng sinh đề theo tổng điểm khi cần cân bằng mức độ khó.</li>
+                <li>Nên đặt thời gian mở và đóng thi rõ ràng để hạn chế nhầm lẫn.</li>
             </ul>
         </aside>
     </div>
@@ -120,3 +120,4 @@
         })();
     </script>
 }
+

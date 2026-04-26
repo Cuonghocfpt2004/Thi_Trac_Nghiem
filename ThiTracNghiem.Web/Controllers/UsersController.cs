@@ -15,12 +15,54 @@ public class UsersController(
     ApplicationDbContext dbContext,
     IPasswordHasher<AppUser> passwordHasher) : Controller
 {
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? role = null, bool? isActive = null, int page = 1, int pageSize = 10)
     {
-        var users = await dbContext.Users
+        var query = dbContext.Users.AsQueryable();
+
+        // Apply role filter
+        if (!string.IsNullOrWhiteSpace(role))
+        {
+            query = query.Where(x => x.Role == role);
+        }
+
+        // Apply status filter
+        if (isActive.HasValue)
+        {
+            query = query.Where(x => x.IsActive == isActive.Value);
+        }
+
+        var totalItems = await query.CountAsync();
+        var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
+        var users = await query
             .OrderBy(x => x.Role)
             .ThenBy(x => x.FullName)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync();
+
+        // Populate filter options
+        ViewBag.RoleOptions = new SelectListItem[0]
+            .Append(new SelectListItem("-- Tất cả vai trò --", ""))
+            .Concat(RoleNames.All.Select(x => new SelectListItem(x, x, x == role)))
+            .ToList();
+
+        var statusOptions = new List<SelectListItem>
+        {
+            new SelectListItem("-- Tất cả trạng thái --", "", !isActive.HasValue),
+            new SelectListItem("Hoạt động", "true", isActive == true),
+            new SelectListItem("Khóa", "false", isActive == false),
+        };
+        ViewBag.StatusOptions = statusOptions;
+
+        ViewBag.SelectedRole = role;
+        ViewBag.SelectedStatus = isActive?.ToString().ToLower();
+
+        ViewBag.CurrentPage = page;
+        ViewBag.TotalPages = totalPages;
+        ViewBag.PageSize = pageSize;
+        ViewBag.HasPreviousPage = page > 1;
+        ViewBag.HasNextPage = page < totalPages;
 
         return View(users);
     }

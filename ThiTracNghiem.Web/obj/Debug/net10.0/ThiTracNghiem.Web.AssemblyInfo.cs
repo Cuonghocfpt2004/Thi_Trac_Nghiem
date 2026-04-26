@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ThiTracNghiem.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+64ca2d1468304aa26d5ab7639cfd9a65e52cc0a6")]
 [assembly: System.Reflection.AssemblyProductAttribute("ThiTracNghiem.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ThiTracNghiem.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

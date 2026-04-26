@@ -1,17 +1,17 @@
-@model ThiTracNghiem.Web.Models.Questions.QuestionFormViewModel
+﻿@model ThiTracNghiem.Web.Models.Questions.QuestionFormViewModel
 @{
     var isEdit = Model.Id.HasValue;
-    ViewData["Title"] = isEdit ? "S&#7917;a c&#226;u h&#7887;i" : "T&#7841;o c&#226;u h&#7887;i";
+    ViewData["Title"] = isEdit ? "Sửa câu hỏi" : "Tạo câu hỏi";
 }
 
 <section class="page-heading">
     <div class="page-heading-copy">
-        <span class="section-kicker">NG&#194;N H&#192;NG C&#194;U H&#7886;I</span>
+        <span class="section-kicker">NGÂN HÀNG CÂU HỎI</span>
         <h1>@Html.Raw(ViewData["Title"])</h1>
-        <p>Thi&#7871;t k&#7871; c&#226;u h&#7887;i ng&#7855;n g&#7885;n, r&#245; r&#224;ng v&#224; c&#243; gi&#7843;i th&#237;ch &#273;&#7875; xem l&#7841;i k&#7871;t qu&#7843; d&#7877; h&#417;n.</p>
+        <p>Thiết kế câu hỏi ngắn gọn, rõ ràng và có giải thích để xem lại kết quả dễ hơn.</p>
     </div>
     <div class="page-heading-actions">
-        <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Quay l&#7841;i</a>
+        <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Quay lại</a>
     </div>
 </section>
 
@@ -23,29 +23,29 @@
 
             <div class="row g-3">
                 <div class="col-md-4">
-                    <label asp-for="SubjectId" class="form-label">M&#244;n h&#7885;c</label>
+                    <label asp-for="SubjectId" class="form-label">Môn học</label>
                     <select asp-for="SubjectId" class="form-select" asp-items="ViewBag.SubjectOptions">
-                        <option value="">-- Ch&#7885;n m&#244;n --</option>
+                        <option value="">-- Chọn môn --</option>
                     </select>
                     <span asp-validation-for="SubjectId" class="text-danger"></span>
                 </div>
                 <div class="col-md-4">
-                    <label asp-for="Type" class="form-label">Lo&#7841;i c&#226;u h&#7887;i</label>
+                    <label asp-for="Type" class="form-label">Loại câu hỏi</label>
                     <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<QuestionType>()"></select>
                     <span asp-validation-for="Type" class="text-danger"></span>
                 </div>
                 <div class="col-md-4">
-                    <label asp-for="Points" class="form-label">S&#7889; &#273;i&#7875;m</label>
+                    <label asp-for="Points" class="form-label">Số điểm</label>
                     <input asp-for="Points" class="form-control" />
                     <span asp-validation-for="Points" class="text-danger"></span>
                 </div>
                 <div class="col-12">
-                    <label asp-for="Content" class="form-label">N&#7897;i dung c&#226;u h&#7887;i</label>
+                    <label asp-for="Content" class="form-label">Nội dung câu hỏi</label>
                     <textarea asp-for="Content" class="form-control" rows="4"></textarea>
                     <span asp-validation-for="Content" class="text-danger"></span>
                 </div>
                 <div class="col-12">
-                    <label asp-for="Explanation" class="form-label">Gi&#7843;i th&#237;ch</label>
+                    <label asp-for="Explanation" class="form-label">Giải thích</label>
                     <textarea asp-for="Explanation" class="form-control" rows="3"></textarea>
                     <span asp-validation-for="Explanation" class="text-danger"></span>
                 </div>
@@ -53,36 +53,36 @@
 
             <div class="row g-3 mt-1" data-choice-block>
                 <div class="col-md-6">
-                    <label class="form-label">&#272;&#225;p &#225;n l&#7921;a ch&#7885;n 1</label>
+                    <label class="form-label">Đáp án lựa chọn 1</label>
                     <input asp-for="Options[0].Content" class="form-control" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">&#272;&#225;p &#225;n l&#7921;a ch&#7885;n 2</label>
+                    <label class="form-label">Đáp án lựa chọn 2</label>
                     <input asp-for="Options[1].Content" class="form-control" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">&#272;&#225;p &#225;n l&#7921;a ch&#7885;n 3</label>
+                    <label class="form-label">Đáp án lựa chọn 3</label>
                     <input asp-for="Options[2].Content" class="form-control" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label">&#272;&#225;p &#225;n l&#7921;a ch&#7885;n 4</label>
+                    <label class="form-label">Đáp án lựa chọn 4</label>
                     <input asp-for="Options[3].Content" class="form-control" />
                 </div>
                 <div class="col-md-6">
-                    <label asp-for="CorrectOptionIndex" class="form-label">&#272;&#225;p &#225;n &#273;&#250;ng</label>
+                    <label asp-for="CorrectOptionIndex" class="form-label">Đáp án đúng</label>
                     <select asp-for="CorrectOptionIndex" class="form-select">
-                        <option value="">-- Ch&#7885;n &#273;&#225;p &#225;n &#273;&#250;ng --</option>
-                        <option value="0">L&#7921;a ch&#7885;n 1</option>
-                        <option value="1">L&#7921;a ch&#7885;n 2</option>
-                        <option value="2">L&#7921;a ch&#7885;n 3</option>
-                        <option value="3">L&#7921;a ch&#7885;n 4</option>
+                        <option value="">-- Chọn đáp án đúng --</option>
+                        <option value="0">Lựa chọn 1</option>
+                        <option value="1">Lựa chọn 2</option>
+                        <option value="2">Lựa chọn 3</option>
+                        <option value="3">Lựa chọn 4</option>
                     </select>
                     <span asp-validation-for="CorrectOptionIndex" class="text-danger"></span>
                 </div>
             </div>
 
             <div class="mt-3" data-short-answer-block>
-                <label asp-for="CorrectTextAnswer" class="form-label">&#272;&#225;p &#225;n t&#7921; nh&#7853;p &#273;&#250;ng</label>
+                <label asp-for="CorrectTextAnswer" class="form-label">Đáp án tự nhập đúng</label>
                 <input asp-for="CorrectTextAnswer" class="form-control" />
                 <span asp-validation-for="CorrectTextAnswer" class="text-danger"></span>
             </div>
@@ -90,23 +90,23 @@
             <div class="mt-3">
                 <div class="form-check form-switch">
                     <input asp-for="IsActive" class="form-check-input" />
-                    <label asp-for="IsActive" class="form-check-label">C&#226;u h&#7887;i &#273;ang ho&#7841;t &#273;&#7897;ng</label>
+                    <label asp-for="IsActive" class="form-check-label">Câu hỏi đang hoạt động</label>
                 </div>
             </div>
 
             <div class="button-row">
-                <button type="submit" class="btn btn-accent">L&#432;u c&#226;u h&#7887;i</button>
-                <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">H&#7911;y</a>
+                <button type="submit" class="btn btn-accent">Lưu câu hỏi</button>
+                <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Hủy</a>
             </div>
         </form>
 
         <aside class="form-side-note">
-            <span class="section-kicker">G&#7906;I &#221;</span>
-            <h2>C&#225;ch vi&#7871;t c&#226;u h&#7887;i t&#7889;t</h2>
+            <span class="section-kicker">GỢI Ý</span>
+            <h2>Cách viết câu hỏi tốt</h2>
             <ul class="feature-list">
-                <li>M&#7895;i c&#226;u h&#7887;i ch&#7881; n&#234;n ki&#7875;m tra m&#7897;t &#253; ch&#237;nh.</li>
-                <li>V&#7899;i c&#226;u tr&#7855;c nghi&#7879;m, c&#225;c l&#7921;a ch&#7885;n n&#234;n c&#243; c&#249;ng m&#7913;c &#273;&#7897; d&#224;i.</li>
-                <li>Ph&#7847;n gi&#7843;i th&#237;ch gi&#250;p th&#237; sinh hi&#7875;u v&#236; sao &#273;&#250;ng ho&#7863;c sai.</li>
+                <li>Mỗi câu hỏi chỉ nên kiểm tra một ý chính.</li>
+                <li>Với câu trắc nghiệm, các lựa chọn nên có cùng mức độ dài.</li>
+                <li>Phần giải thích giúp thí sinh hiểu vì sao đúng hoặc sai.</li>
             </ul>
         </aside>
     </div>
@@ -131,3 +131,4 @@
         })();
     </script>
 }
+

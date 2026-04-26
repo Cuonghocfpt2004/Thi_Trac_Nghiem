@@ -6,25 +6,26 @@
 <section class="hero-subpanel mb-4">
     <div class="hero-subpanel-grid">
         <div>
-            <span class="eyebrow">DASHBOARD</span>
+            <span class="eyebrow">BẢNG ĐIỀU KHIỂN</span>
             <h1 class="display-subtitle">Xin chào, @Model.DisplayName</h1>
-            <p class="lead-copy mb-0">
-                Vai trò hiện tại: <strong>@Model.Role</strong>.
-        @if (Model.Role == RoleNames.Student)
-        {
-                <text>Chọn kỳ thi phù hợp và bắt đầu làm bài trực tiếp trên web.</text>
-        }
-        else
-        {
-                <text>Theo dõi nhanh môn học, câu hỏi và kỳ thi đang quản lý.</text>
-        }
+            <p class="lead-copy">
+                Vai trò hiện tại là <strong>@Model.Role</strong>.
+                @if (Model.Role == RoleNames.Student)
+                {
+                    <text>Bạn có thể vào thi ngay từ danh sách bên dưới và xem lại các bài đã làm gần đây.</text>
+                }
+                else
+                {
+                    <text>Khu vực này gom nhanh những đầu việc quản lý quan trọng nhất để bạn thao tác trong một màn hình ngắn gọn.</text>
+                }
             </p>
         </div>
-        <div class="hero-aside">
-            <span class="hero-aside-label">Trạng thái phiên</span>
-            <strong>@(User.Identity?.IsAuthenticated == true ? "Đã đăng nhập" : "Chưa đăng nhập")</strong>
-            <span>Tất cả khu vực hiển thị theo đúng vai trò hiện tại.</span>
-        </div>
+
+        <aside class="hero-aside">
+            <span class="hero-aside-label">TRẠNG THÁI</span>
+            <strong>@(User.Identity?.IsAuthenticated == true ? "Đang đăng nhập" : "Chưa đăng nhập")</strong>
+            <span>Mọi danh sách và quyền thao tác được hiển thị theo đúng vai trò của bạn.</span>
+        </aside>
     </div>
 </section>
 
@@ -33,12 +34,12 @@
     <div class="row g-4">
         <div class="col-lg-7">
             <section class="content-card h-100">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="data-toolbar">
                     <div>
-                        <span class="section-kicker">KỲ THI KHẢ DỤNG</span>
-                        <h2 class="h4 mb-0">Danh sách có thể dự thi</h2>
+                        <span class="section-kicker">KỲ THI CÓ THỂ DỰ</span>
+                        <strong>@Model.SessionCount kỳ thi đang mở</strong>
+                        <span>Chọn kỳ thi phù hợp và bắt đầu trực tiếp trên web.</span>
                     </div>
-                    <span class="pill-label">@Model.SessionCount kỳ thi</span>
                 </div>
 
                 @if (Model.AvailableSessions.Count == 0)
@@ -58,9 +59,7 @@
                                     </div>
                                     <strong>@item.Title</strong>
                                     <p class="mb-1 text-secondary">@item.Subject?.Name</p>
-                                    <small class="text-secondary">
-                                        @item.AssemblyMode.ToDisplayText() • @item.DurationMinutes phút • đóng lúc @item.EndsAt.ToString("dd/MM/yyyy HH:mm")
-                                    </small>
+                                    <small class="text-secondary">@item.DurationMinutes phút • kết thúc lúc @item.EndsAt.ToString("dd/MM/yyyy HH:mm")</small>
                                 </div>
                                 <form asp-controller="Exams" asp-action="Start" method="post">
                                     <input type="hidden" name="sessionId" value="@item.Id" />
@@ -72,10 +71,16 @@
                 }
             </section>
         </div>
+
         <div class="col-lg-5">
             <section class="content-card h-100">
-                <span class="section-kicker">LỊCH SỬ</span>
-                <h2 class="h4">Bài thi gần đây</h2>
+                <div class="data-toolbar">
+                    <div>
+                        <span class="section-kicker">BÀI ĐÃ LÀM</span>
+                        <strong>Lịch sử gần đây</strong>
+                        <span>Xem nhanh trạng thái, thời gian làm bài và điểm số.</span>
+                    </div>
+                </div>
 
                 @if (Model.RecentAttempts.Count == 0)
                 {
@@ -89,12 +94,12 @@
                             <a class="stack-item stack-link" asp-controller="Exams" asp-action="Result" asp-route-attemptId="@item.Id">
                                 <div>
                                     <div class="stack-meta">
-                                        <span class="mini-kicker">LỊCH SỬ</span>
+                                        <span class="mini-kicker">KẾT QUẢ</span>
                                         <span>@item.Status.ToDisplayText()</span>
                                     </div>
                                     <strong>@item.ExamSession?.Title</strong>
                                     <p class="mb-1 text-secondary">@item.ExamSession?.Subject?.Name</p>
-                                    <small class="text-secondary">@item.Status.ToDisplayText() • @item.StartedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                                    <small class="text-secondary">@item.StartedAt.ToString("dd/MM/yyyy HH:mm")</small>
                                 </div>
                                 <span class="score-pill">@item.FinalScore / @item.TotalPossibleScore</span>
                             </a>
@@ -109,22 +114,26 @@ else
 {
     <div class="metrics-grid mb-4">
         <article class="metric-card">
+            <span class="metric-label">Môn học</span>
             <strong>@Model.SubjectCount</strong>
-            <span>Môn học</span>
+            <p class="mb-0">đang quản lý</p>
         </article>
         <article class="metric-card">
+            <span class="metric-label">Câu hỏi</span>
             <strong>@Model.QuestionCount</strong>
-            <span>Câu hỏi</span>
+            <p class="mb-0">có trong ngân hàng</p>
         </article>
         <article class="metric-card">
+            <span class="metric-label">Kỳ thi</span>
             <strong>@Model.SessionCount</strong>
-            <span>Kỳ thi</span>
+            <p class="mb-0">đã cấu hình</p>
         </article>
         @if (Model.Role == RoleNames.Admin)
         {
             <article class="metric-card">
+                <span class="metric-label">Tài khoản</span>
                 <strong>@Model.UserCount</strong>
-                <span>Tài khoản</span>
+                <p class="mb-0">đang hoạt động</p>
             </article>
         }
     </div>
@@ -132,10 +141,11 @@ else
     <div class="row g-4">
         <div class="col-lg-6">
             <section class="content-card h-100">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="data-toolbar">
                     <div>
                         <span class="section-kicker">MÔN HỌC</span>
-                        <h2 class="h4 mb-0">Danh sách đang quản lý</h2>
+                        <strong>Danh sách đang phụ trách</strong>
+                        <span>Xem nhanh môn học, mã môn và trạng thái hoạt động.</span>
                     </div>
                     <a class="btn btn-outline-dark btn-sm" asp-controller="Subjects" asp-action="Create">Thêm môn</a>
                 </div>
@@ -157,12 +167,14 @@ else
                 </div>
             </section>
         </div>
+
         <div class="col-lg-6">
             <section class="content-card h-100">
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="data-toolbar">
                     <div>
                         <span class="section-kicker">KỲ THI</span>
-                        <h2 class="h4 mb-0">Kỳ thi gần nhất</h2>
+                        <strong>Kỳ thi gần nhất</strong>
+                        <span>Theo dõi nhanh hình thức sinh đề, thời lượng và trạng thái công khai.</span>
                     </div>
                     <a class="btn btn-outline-dark btn-sm" asp-controller="ExamSessions" asp-action="Create">Tạo kỳ thi</a>
                 </div>
@@ -178,7 +190,7 @@ else
                                 </div>
                                 <strong>@session.Title</strong>
                                 <p class="mb-1 text-secondary">@session.Subject?.Name</p>
-                                <small class="text-secondary">@session.AssemblyMode.ToDisplayText() • @session.DurationMinutes phút</small>
+                                <small class="text-secondary">@session.DurationMinutes phút</small>
                             </div>
                             <span class="badge rounded-pill @(session.IsPublished ? "text-bg-success" : "text-bg-secondary")">
                                 @(session.IsPublished ? "Đang mở" : "Nháp")

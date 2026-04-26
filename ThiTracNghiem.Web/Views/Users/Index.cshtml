@@ -1,35 +1,56 @@
-@model IReadOnlyList<AppUser>
+﻿@model IReadOnlyList<AppUser>
 @{
-    ViewData["Title"] = "T&#224;i kho&#7843;n";
+    ViewData["Title"] = "Tài khoản";
 }
 
 <section class="page-heading">
     <div class="page-heading-copy">
-        <span class="section-kicker">QU&#7842;N TR&#7882; NG&#431;&#7900;I D&#217;NG</span>
-        <h1>T&#224;i kho&#7843;n h&#7879; th&#7889;ng</h1>
-        <p>Danh s&#225;ch n&#224;y t&#7853;p trung v&#224;o vai tr&#242;, tr&#7841;ng th&#225;i v&#224; kh&#7843; n&#259;ng ch&#7881;nh s&#7917;a nhanh thay v&#236; hi&#7875;n th&#7883; d&#224;n tr&#7843;i.</p>
+        <span class="section-kicker">QUẢN TRỊ NGƯỜI DÙNG</span>
+        <h1>Tài khoản hệ thống</h1>
+        <p>Danh sách này tập trung vào vai trò, trạng thái và khả năng chỉnh sửa nhanh thay vì hiển thị dàn trải.</p>
     </div>
     <div class="page-heading-actions">
-        <a class="btn btn-accent" asp-action="Create">T&#7841;o t&#224;i kho&#7843;n</a>
+        <a class="btn btn-accent" asp-action="Create">Tạo tài khoản</a>
     </div>
+</section>
+
+<section class="filter-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Lọc theo vai trò</label>
+            <select name="role" class="form-select" asp-items="ViewBag.RoleOptions">
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Lọc theo trạng thái</label>
+            <select name="isActive" class="form-select" asp-items="ViewBag.StatusOptions">
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-outline-dark w-100">Lọc</button>
+        </div>
+        <div class="col-md-2">
+            <a href="@Url.Action("Index", "Users")" class="btn btn-outline-secondary w-100">Xóa lọc</a>
+        </div>
+    </form>
 </section>
 
 <section class="content-card">
     <div class="data-toolbar">
         <div>
-            <strong>@Model.Count t&#224;i kho&#7843;n</strong>
-            <span>Quan s&#225;t nhanh t&#236;nh tr&#7841;ng ho&#7841;t &#273;&#7897;ng v&#224; vai tr&#242; hi&#7879;n t&#7841;i.</span>
+            <strong>@Model.Count tài khoản</strong>
+            <span>Quan sát nhanh tình trạng hoạt động và vai trò hiện tại.</span>
         </div>
     </div>
     <div class="table-responsive">
         <table class="table align-middle">
             <thead>
                 <tr>
-                    <th>T&#234;n &#273;&#259;ng nh&#7853;p</th>
-                    <th>H&#7885; t&#234;n</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Họ tên</th>
                     <th>Email</th>
-                    <th>Vai tr&#242;</th>
-                    <th>Tr&#7841;ng th&#225;i</th>
+                    <th>Vai trò</th>
+                    <th>Trạng thái</th>
                     <th></th>
                 </tr>
             </thead>
@@ -43,15 +64,78 @@
                         <td>@user.Role</td>
                         <td>
                             <span class="badge rounded-pill @(user.IsActive ? "text-bg-success" : "text-bg-secondary")">
-                                @(user.IsActive ? "Ho&#7841;t &#273;&#7897;ng" : "Kh&#243;a")
+                                @(user.IsActive ? "Hoạt động" : "Khóa")
                             </span>
                         </td>
                         <td class="text-end">
-                            <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@user.Id">S&#7917;a</a>
+                            <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@user.Id">Sửa</a>
                         </td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav aria-label="Phân trang tài khoản">
+            <ul class="pagination justify-content-center mt-4">
+                @if (ViewBag.HasPreviousPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.CurrentPage - 1)" asp-route-pageSize="@ViewBag.PageSize" asp-route-role="@ViewBag.SelectedRole" asp-route-isActive="@ViewBag.SelectedStatus">
+                            <i class="bi bi-chevron-left"></i> Trước
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            <i class="bi bi-chevron-left"></i> Trước
+                        </span>
+                    </li>
+                }
+
+                @for (int i = Math.Max(1, ViewBag.CurrentPage - 2); i <= Math.Min(ViewBag.TotalPages, ViewBag.CurrentPage + 2); i++)
+                {
+                    if (i == ViewBag.CurrentPage)
+                    {
+                        <li class="page-item active">
+                            <span class="page-link">@i</span>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-pageSize="@ViewBag.PageSize" asp-route-role="@ViewBag.SelectedRole" asp-route-isActive="@ViewBag.SelectedStatus">@i</a>
+                        </li>
+                    }
+                }
+
+                @if (ViewBag.HasNextPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.CurrentPage + 1)" asp-route-pageSize="@ViewBag.PageSize" asp-route-role="@ViewBag.SelectedRole" asp-route-isActive="@ViewBag.SelectedStatus">
+                            Sau <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            Sau <i class="bi bi-chevron-right"></i>
+                        </span>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <div class="text-center mt-3 text-muted">
+            Trang @ViewBag.CurrentPage / @ViewBag.TotalPages (@Model.Count mục)
+        </div>
+    }
 </section>
+
+
