@@ -1104,7 +1104,7 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Admin\\OneDrive\\Máy tính\\SP_ALong\\Thi_Trac_Nghiem\\.dotnet\\.nuget\\packages\\": {},
+    "C:\\Users\\Admin\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
@@ -1113,7 +1113,7 @@
       "projectUniqueName": "C:\\Users\\Admin\\OneDrive\\Máy tính\\SP_ALong\\Thi_Trac_Nghiem\\ThiTracNghiem.Web\\ThiTracNghiem.Web.csproj",
       "projectName": "ThiTracNghiem.Web",
       "projectPath": "C:\\Users\\Admin\\OneDrive\\Máy tính\\SP_ALong\\Thi_Trac_Nghiem\\ThiTracNghiem.Web\\ThiTracNghiem.Web.csproj",
-      "packagesPath": "C:\\Users\\Admin\\OneDrive\\Máy tính\\SP_ALong\\Thi_Trac_Nghiem\\.dotnet\\.nuget\\packages\\",
+      "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\Admin\\OneDrive\\Máy tính\\SP_ALong\\Thi_Trac_Nghiem\\ThiTracNghiem.Web\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
