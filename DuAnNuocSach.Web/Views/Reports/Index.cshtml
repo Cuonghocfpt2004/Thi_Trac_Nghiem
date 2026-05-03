@@ -1,0 +1,101 @@
+@model ThiTracNghiem.Web.Models.Reports.BillingReportViewModel
+@{
+    ViewData["Title"] = "Báo cáo";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">BÁO CÁO THU PHÍ</span>
+        <h1>Phân tích hóa đơn và doanh thu</h1>
+        <p>Tra cứu theo khoảng thời gian, trạng thái thanh toán và từ khóa để tổng hợp tình hình tiêu thụ và thu phí một cách trực quan.</p>
+    </div>
+</section>
+
+<section class="filter-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-lg-4">
+            <label asp-for="Keyword" class="form-label">Từ khóa tra cứu</label>
+            <input asp-for="Keyword" class="form-control" placeholder="Mã hóa đơn, tên khách hàng, địa chỉ..." />
+        </div>
+        <div class="col-lg-2">
+            <label asp-for="FromMonth" class="form-label">Từ kỳ</label>
+            <input asp-for="FromMonth" type="month" value="@(Model.FromMonth?.ToString("yyyy-MM"))" class="form-control" />
+        </div>
+        <div class="col-lg-2">
+            <label asp-for="ToMonth" class="form-label">Đến kỳ</label>
+            <input asp-for="ToMonth" type="month" value="@(Model.ToMonth?.ToString("yyyy-MM"))" class="form-control" />
+        </div>
+        <div class="col-lg-2">
+            <label asp-for="IsPaid" class="form-label">Trạng thái</label>
+            <select asp-for="IsPaid" class="form-select">
+                <option value="">Tất cả</option>
+                <option value="true">Đã thanh toán</option>
+                <option value="false">Chưa thanh toán</option>
+            </select>
+        </div>
+        <div class="col-lg-2">
+            <button type="submit" class="btn btn-outline-dark w-100">Xem báo cáo</button>
+        </div>
+    </form>
+</section>
+
+<div class="metrics-grid mb-4">
+    <article class="metric-card">
+        <span class="metric-label">Tổng hóa đơn</span>
+        <strong>@Model.TotalBills</strong>
+        <p class="mb-0">Trong tập dữ liệu đã lọc.</p>
+    </article>
+    <article class="metric-card">
+        <span class="metric-label">Đã thanh toán</span>
+        <strong>@Model.PaidBills</strong>
+        <p class="mb-0">Hóa đơn đã thu tiền.</p>
+    </article>
+    <article class="metric-card">
+        <span class="metric-label">Tổng tiêu thụ</span>
+        <strong>@Model.TotalConsumption m3</strong>
+        <p class="mb-0">Sản lượng nước được ghi nhận.</p>
+    </article>
+    <article class="metric-card">
+        <span class="metric-label">Tổng doanh thu</span>
+        <strong>@Model.TotalAmount.ToString("N0") đ</strong>
+        <p class="mb-0">Giá trị hóa đơn trong kỳ báo cáo.</p>
+    </article>
+</div>
+
+<section class="content-card">
+    <div class="data-toolbar">
+        <div>
+            <strong>Đã thu: @Model.PaidAmount.ToString("N0") đ</strong>
+            <span>Chưa thu: @Model.UnpaidAmount.ToString("N0") đ</span>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Mã hóa đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Địa chỉ</th>
+                    <th>Kỳ</th>
+                    <th>Tiêu thụ</th>
+                    <th>Số tiền</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var bill in Model.Bills)
+                {
+                    <tr>
+                        <td>@bill.BillCode</td>
+                        <td>@bill.Customer?.FullName</td>
+                        <td>@bill.Customer?.Address</td>
+                        <td>@bill.BillingMonth.ToString("MM/yyyy")</td>
+                        <td>@(bill.MeterReading?.Consumption ?? 0) m3</td>
+                        <td>@bill.Amount.ToString("N0") đ</td>
+                        <td>@(bill.IsPaid ? "Đã thanh toán" : "Chưa thanh toán")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

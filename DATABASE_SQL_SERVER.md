@@ -1,135 +1,68 @@
-# Dua Database vao SQL Server
+# Hướng dẫn cấu hình SQL Server
 
-Project này **không bắt buộc phải insert tay**.
+## 1. Vị trí cấu hình
 
-App đã có sẵn:
+Chuỗi kết nối của ứng dụng nằm trong:
 
-- tạo database nếu chưa tồn tại
-- tạo toàn bộ bảng
-- seed dữ liệu mẫu
+- `DuAnNuocSach.Web/appsettings.json`
 
-Việc của bạn chỉ là trỏ `connection string` sang SQL Server rồi chạy app một lần.
-
-## Cach 1: Cach don gian nhat, de nghi dung
-
-### Buoc 1: Sua connection string
-
-Mở file:
-
-- [appsettings.json](</c:/Users/Admin/OneDrive/Máy tính/SP_ALong/Thi_Trac_Nghiem/ThiTracNghiem.Web/appsettings.json>)
-
-#### Neu dung SQL Server bang Windows Authentication
+Ví dụ cấu hình hiện tại:
 
 ```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=.;Database=ThiTracNghiemDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
-  }
+"ConnectionStrings": {
+  "DefaultConnection": "Server=CUONG-2004\\SQLEXPRESS;Database=NuocSachBillingDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=False"
 }
 ```
 
-Hoặc nếu instance là `SQLEXPRESS`:
+## 2. Database đang sử dụng
 
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=.\\SQLEXPRESS;Database=ThiTracNghiemDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
-  }
-}
-```
+- Tên database: `NuocSachBillingDb`
+- Project sử dụng: `DuAnNuocSach.Web/NuocSach.Web.csproj`
+- Solution hiện có: `ThiTracNghiem.slnx`
 
-#### Neu dung SQL Server bang tai khoan `sa`
+## 3. Tạo database bằng script SQL
 
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost;Database=ThiTracNghiemDb;User Id=sa;Password=YourPassword123!;MultipleActiveResultSets=true;TrustServerCertificate=True"
-  }
-}
-```
+Script hiện tại:
 
-### Buoc 2: Chay app
+- `DbScripts/NuocSachBilling.sql`
+
+Chạy bằng `sqlcmd`:
 
 ```powershell
-dotnet run --project .\ThiTracNghiem.Web\ThiTracNghiem.Web.csproj
+sqlcmd -S "CUONG-2004\SQLEXPRESS" -E -i "DbScripts\NuocSachBilling.sql"
 ```
 
-Khi app chạy lần đầu:
+Nếu dùng instance khác, thay giá trị `-S` cho phù hợp.
 
-- DB `ThiTracNghiemDb` sẽ được tạo
-- bảng sẽ được tạo
-- dữ liệu mẫu sẽ được insert tự động
+## 4. Tạo database bằng cách chạy ứng dụng
 
-## Du lieu mau duoc seed
+Khi khởi động, ứng dụng gọi:
 
-Tai khoan:
+- `DatabaseInitializer.InitializeAsync(...)`
 
-- `admin / Admin@123`
-- `giangvien / Teacher@123`
-- `thisinh / Student@123`
-- `thisinh2 / Student@123`
+Thành phần này sẽ:
 
-Mon hoc:
+- kiểm tra database,
+- tạo bảng theo mô hình EF nếu cần,
+- seed dữ liệu mẫu cho tài khoản, khách hàng, chỉ số và hóa đơn.
 
-- `WEB101 - Lập trình Web`
-- `DB201 - Cơ sở dữ liệu`
+## 5. Lưu ý khi cấu hình
 
-Ngoài ra còn có:
+- Nếu dùng `Trusted_Connection=True`, tài khoản Windows hiện tại phải có quyền với SQL Server.
+- Nếu dùng SQL Authentication, đổi chuỗi kết nối sang `User ID` và `Password`.
+- Nên giữ `TrustServerCertificate=True` khi chạy cục bộ để tránh lỗi SSL trên máy phát triển.
 
-- bộ câu hỏi mẫu cho `WEB101`
-- 2 kỳ thi mẫu
+## 6. Kiểm tra nhanh
 
-## Cach 2: Kiem tra du lieu da vao SQL Server chua
-
-Sau khi chạy app, mở SSMS rồi chạy:
-
-```sql
-USE ThiTracNghiemDb;
-
-SELECT COUNT(*) AS UsersCount FROM Users;
-SELECT COUNT(*) AS SubjectsCount FROM Subjects;
-SELECT COUNT(*) AS QuestionsCount FROM Questions;
-SELECT COUNT(*) AS ExamSessionsCount FROM ExamSessions;
-```
-
-Bạn cũng có thể kiểm tra nhanh:
-
-```sql
-USE ThiTracNghiemDb;
-
-SELECT Id, Username, FullName, Role FROM Users;
-SELECT Id, Code, Name FROM Subjects;
-SELECT Id, Title, SubjectId FROM ExamSessions;
-```
-
-## Neu muon tao lai DB tu dau
-
-Trong SSMS:
-
-```sql
-DROP DATABASE IF EXISTS ThiTracNghiemDb;
-```
-
-Sau đó chạy lại app:
+Sau khi cấu hình xong, chạy:
 
 ```powershell
-dotnet run --project .\ThiTracNghiem.Web\ThiTracNghiem.Web.csproj
+dotnet run --project DuAnNuocSach.Web\NuocSach.Web.csproj --urls http://localhost:5018
 ```
 
-App sẽ tự tạo lại toàn bộ.
+Nếu ứng dụng khởi động thành công và truy cập được `http://localhost:5018`, cấu hình SQL Server đã khớp.
 
-## Tai sao khong can viet script INSERT tay
+## 7. Ghi chú cấu trúc hiện tại
 
-Vì project đang dùng `PasswordHasher` để hash mật khẩu người dùng.
-
-Nếu insert tay bằng SQL thuần:
-
-- bạn phải có đúng chuỗi hash
-- rất dễ sai
-- không cần thiết vì app seed tự động rồi
-
-Do đó cách đúng và sạch nhất là:
-
-1. trỏ connection string vào SQL Server
-2. chạy app một lần
-3. để app tự tạo và tự insert dữ liệu
+- Database đang phục vụ bài toán nước sạch của project `DuAnNuocSach.Web`.
+- Trong repo vẫn còn module cũ của bài thi trắc nghiệm, nhưng không phải phần DB chính đang được tài liệu này mô tả.

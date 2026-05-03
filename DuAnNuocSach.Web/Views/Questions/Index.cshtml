@@ -1,0 +1,127 @@
+﻿@model IReadOnlyList<Question>
+@{
+    ViewData["Title"] = "Dữ liệu tham chiếu";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">NGÂN HÀNG DỮ LIỆU</span>
+        <h1>Quản lý dữ liệu</h1>
+        <p>Duy trì danh sách mục dữ liệu rõ ràng, dễ lọc theo danh mục và dùng cho cấu hình chu kỳ.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-accent" asp-action="Create">Thêm mục dữ liệu</a>
+    </div>
+</section>
+
+<section class="filter-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Lọc theo danh mục</label>
+            <select name="subjectId" class="form-select" asp-items="ViewBag.SubjectOptions">
+                <option value="">-- Tất cả danh mục --</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-outline-dark w-100">Lọc</button>
+        </div>
+    </form>
+</section>
+
+<section class="content-card">
+    <div class="data-toolbar">
+        <div>
+            <strong>@Model.Count mục dữ liệu</strong>
+            <span>Theo dõi nhanh nội dung, loại mục và trọng số.</span>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Danh mục</th>
+                    <th>Nội dung</th>
+                    <th>Loại</th>
+                    <th>Trọng số</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Subject?.Name</td>
+                        <td>@item.Content</td>
+                        <td>@item.Type.ToDisplayText()</td>
+                        <td>@item.Points</td>
+                        <td class="text-end">
+                            <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav aria-label="Phân trang câu hỏi">
+            <ul class="pagination justify-content-center mt-4">
+                @if (ViewBag.HasPreviousPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.CurrentPage - 1)" asp-route-pageSize="@ViewBag.PageSize" asp-route-subjectId="@ViewBag.SubjectId">
+                            <i class="bi bi-chevron-left"></i> Trước
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            <i class="bi bi-chevron-left"></i> Trước
+                        </span>
+                    </li>
+                }
+
+                @for (int i = Math.Max(1, ViewBag.CurrentPage - 2); i <= Math.Min(ViewBag.TotalPages, ViewBag.CurrentPage + 2); i++)
+                {
+                    if (i == ViewBag.CurrentPage)
+                    {
+                        <li class="page-item active">
+                            <span class="page-link">@i</span>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-pageSize="@ViewBag.PageSize" asp-route-subjectId="@ViewBag.SubjectId">@i</a>
+                        </li>
+                    }
+                }
+
+                @if (ViewBag.HasNextPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.CurrentPage + 1)" asp-route-pageSize="@ViewBag.PageSize" asp-route-subjectId="@ViewBag.SubjectId">
+                            Sau <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            Sau <i class="bi bi-chevron-right"></i>
+                        </span>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <div class="text-center mt-3 text-muted">
+            Trang @ViewBag.CurrentPage / @ViewBag.TotalPages (@Model.Count mục)
+        </div>
+    }
+</section>
+

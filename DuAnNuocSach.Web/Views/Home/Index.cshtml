@@ -1,0 +1,121 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="hero-panel hero-panel-premium">
+    <div class="hero-grid">
+        <div>
+            <div class="hero-badges">
+                <span class="eyebrow">NỀN TẢNG THU PHÍ NƯỚC SẠCH</span>
+                <span class="hero-chip">Quản lý nhân viên</span>
+                <span class="hero-chip">Chăm sóc khách hàng</span>
+                <span class="hero-chip">Hóa đơn hàng tháng</span>
+            </div>
+
+            <h1 class="display-title">Vận hành dịch vụ cấp nước trên một giao diện hiện đại, rõ ràng và sẵn sàng cho tác nghiệp thực tế.</h1>
+
+            <p class="lead-copy">
+                Phần mềm hỗ trợ đầy đủ luồng quản lý thu phí nước sạch: quản lý tài khoản nhân viên, hồ sơ khách hàng,
+                cập nhật chỉ số nước theo tháng, phát hành hóa đơn, theo dõi thanh toán và tổng hợp báo cáo nghiệp vụ.
+            </p>
+
+            <div class="hero-actions mt-4">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-accent btn-lg" asp-controller="Dashboard" asp-action="Index">Vào trung tâm điều hành</a>
+                }
+                else
+                {
+                    <a class="btn btn-accent btn-lg" asp-controller="Account" asp-action="Login">Đăng nhập hệ thống</a>
+                }
+                <a class="btn btn-outline-dark btn-lg" href="#chuc-nang">Khám phá chức năng</a>
+            </div>
+
+            <div class="hero-points">
+                <div>
+                    <strong>Quản trị tập trung</strong>
+                    <span>Tổ chức toàn bộ nghiệp vụ từ nhân sự, khách hàng đến hóa đơn trong cùng một hệ thống thống nhất.</span>
+                </div>
+                <div>
+                    <strong>Tự động hóa tính toán</strong>
+                    <span>Chỉ số cũ, chỉ số mới, sản lượng tiêu thụ và tiền nước được xử lý nhất quán theo từng kỳ.</span>
+                </div>
+                <div>
+                    <strong>Báo cáo trực quan</strong>
+                    <span>Nắm ngay doanh thu, hóa đơn chưa thu và tình trạng vận hành qua các màn hình tổng hợp chuyên nghiệp.</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="spotlight-panel spotlight-panel-rich">
+            <span class="section-kicker">BẢNG TÓM TẮT NHANH</span>
+            <div class="metrics-grid home-metrics mt-3">
+                <article class="metric-card">
+                    <span class="metric-label">Tài khoản</span>
+                    <strong>@ViewBag.UserCount</strong>
+                    <p class="mb-0">Người dùng đang có trên hệ thống.</p>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Nhân viên</span>
+                    <strong>@ViewBag.EmployeeCount</strong>
+                    <p class="mb-0">Nhân sự đang hoạt động.</p>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Khách hàng</span>
+                    <strong>@ViewBag.CustomerCount</strong>
+                    <p class="mb-0">Hồ sơ đang được quản lý.</p>
+                </article>
+                <article class="metric-card metric-card-accent">
+                    <span class="metric-label">Hóa đơn chưa thu</span>
+                    <strong>@ViewBag.UnpaidBillCount</strong>
+                    <p class="mb-0">Cần tiếp tục theo dõi thanh toán.</p>
+                </article>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="content-card" id="chuc-nang">
+    <div class="page-heading">
+        <div class="page-heading-copy">
+            <span class="section-kicker">KIẾN TRÚC CHỨC NĂNG</span>
+            <h2 class="mb-0">Thiết kế bám sát quy trình thực tế của đơn vị cấp nước</h2>
+            <p>Giao diện được tổ chức theo các nhóm nghiệp vụ rõ ràng để giảm thao tác thừa, tăng tốc độ xử lý và hỗ trợ tra cứu chính xác.</p>
+        </div>
+    </div>
+
+    <div class="process-grid">
+        <article class="process-card">
+            <span class="section-kicker">NHÂN VIÊN</span>
+            <h2>Kiểm soát truy cập và phân quyền</h2>
+            <p class="lead-copy">Quản trị viên có thể tạo mới, cập nhật và khóa tài khoản theo từng vai trò để đảm bảo đúng quyền thao tác.</p>
+            <ul class="feature-list">
+                <li>Tạo và chỉnh sửa hồ sơ nhân viên nhanh chóng.</li>
+                <li>Phân quyền Admin và Staff rõ ràng.</li>
+                <li>Dễ dàng kiểm soát trạng thái hoạt động của tài khoản.</li>
+            </ul>
+        </article>
+
+        <article class="process-card">
+            <span class="section-kicker">KHÁCH HÀNG</span>
+            <h2>Quản lý hồ sơ tiêu thụ nước</h2>
+            <p class="lead-copy">Lưu trữ đầy đủ mã khách hàng, địa chỉ, số đồng hồ, đơn giá và ghi chú phục vụ chăm sóc và thu phí.</p>
+            <ul class="feature-list">
+                <li>Tìm kiếm theo mã, tên, địa chỉ và số đồng hồ.</li>
+                <li>Hỗ trợ thêm, sửa và khóa hồ sơ khi cần.</li>
+                <li>Chuẩn hóa dữ liệu phục vụ tính cước hàng tháng.</li>
+            </ul>
+        </article>
+
+        <article class="process-card">
+            <span class="section-kicker">CHỈ SỐ VÀ HÓA ĐƠN</span>
+            <h2>Từ ghi số đến thu phí trong một quy trình</h2>
+            <p class="lead-copy">Nhân viên cập nhật chỉ số cũ và mới, hệ thống tự tính sản lượng, số tiền và phát sinh hóa đơn tương ứng.</p>
+            <ul class="feature-list">
+                <li>Ngăn lỗi nhập chỉ số mới nhỏ hơn chỉ số cũ.</li>
+                <li>Tự động tính sản lượng tiêu thụ và tổng tiền nước.</li>
+                <li>Theo dõi trạng thái thanh toán theo từng kỳ hóa đơn.</li>
+            </ul>
+        </article>
+    </div>
+</section>

@@ -1,0 +1,97 @@
+@model ThiTracNghiem.Web.Models.Users.UserFormViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "Chỉnh sửa tài khoản nhân viên" : "Thêm tài khoản nhân viên";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">NHÂN VIÊN HỆ THỐNG</span>
+        <h1>@ViewData["Title"]</h1>
+        <p>Tạo mới hoặc cập nhật thông tin đăng nhập, vai trò và trạng thái hoạt động của nhân viên.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-outline-dark" asp-action="Index">Quay lại danh sách</a>
+    </div>
+</section>
+
+<section class="form-shell">
+    <div class="form-shell-grid">
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EmployeeCode" class="form-label"></label>
+                    <input asp-for="EmployeeCode" class="form-control" />
+                    <span asp-validation-for="EmployeeCode" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Username" class="form-label"></label>
+                    <input asp-for="Username" class="form-control" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Department" class="form-label"></label>
+                    <input asp-for="Department" class="form-control" />
+                    <span asp-validation-for="Department" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Role" class="form-label"></label>
+                    <select asp-for="Role" class="form-select" asp-items="ViewBag.RoleOptions"></select>
+                    <span asp-validation-for="Role" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" />
+                    @if (isEdit)
+                    {
+                        <small class="tiny-note">Để trống nếu bạn không muốn thay đổi mật khẩu hiện tại.</small>
+                    }
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label"></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-accent">Lưu tài khoản nhân viên</button>
+                <a class="btn btn-outline-dark" asp-action="Index">Hủy</a>
+            </div>
+        </form>
+
+        <aside class="form-side-note">
+            <span class="section-kicker">LƯU Ý QUẢN TRỊ</span>
+            <h2>Bảo đảm quyền truy cập phù hợp</h2>
+            <ul class="feature-list">
+                <li>Tên đăng nhập nên ngắn gọn, dễ nhớ và không trùng lặp.</li>
+                <li>Chỉ cấp quyền đúng với nhiệm vụ để hạn chế thao tác vượt thẩm quyền.</li>
+                <li>Khi chỉnh sửa nhân viên cũ, chỉ nhập mật khẩu mới nếu thực sự cần thay đổi.</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

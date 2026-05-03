@@ -1,0 +1,74 @@
+@model ThiTracNghiem.Web.Models.MeterReadings.MeterReadingFormViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "Chỉnh sửa chỉ số nước" : "Thêm chỉ số nước";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">GHI CHỈ SỐ NƯỚC</span>
+        <h1>@ViewData["Title"]</h1>
+        <p>Thiết lập chỉ số cũ, chỉ số mới và kỳ tính cước để hệ thống tính sản lượng tiêu thụ và sinh hóa đơn tự động.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-outline-dark" asp-action="Index">Quay lại danh sách</a>
+    </div>
+</section>
+
+<section class="form-shell">
+    <div class="form-shell-grid">
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CustomerId" class="form-label">Khách hàng</label>
+                    <select asp-for="CustomerId" class="form-select" asp-items="ViewBag.CustomerOptions">
+                        <option value="">-- Chọn khách hàng --</option>
+                    </select>
+                    <span asp-validation-for="CustomerId" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="BillingMonth" class="form-label">Kỳ tính cước</label>
+                    <input asp-for="BillingMonth" type="month" class="form-control" />
+                    <span asp-validation-for="BillingMonth" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PreviousIndex" class="form-label">Chỉ số cũ</label>
+                    <input asp-for="PreviousIndex" class="form-control" />
+                    <span asp-validation-for="PreviousIndex" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CurrentIndex" class="form-label">Chỉ số mới</label>
+                    <input asp-for="CurrentIndex" class="form-control" />
+                    <span asp-validation-for="CurrentIndex" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Note" class="form-label">Ghi chú</label>
+                    <textarea asp-for="Note" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Note" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-accent">Lưu bản ghi chỉ số</button>
+                <a class="btn btn-outline-dark" asp-action="Index">Hủy</a>
+            </div>
+        </form>
+
+        <aside class="form-side-note">
+            <span class="section-kicker">QUY TẮC TÍNH CƯỚC</span>
+            <h2>Những kiểm tra hệ thống sẽ áp dụng</h2>
+            <ul class="feature-list">
+                <li>Mỗi khách hàng chỉ được có một bản ghi trong cùng một kỳ tính cước.</li>
+                <li>Chỉ số mới bắt buộc lớn hơn hoặc bằng chỉ số cũ.</li>
+                <li>Hóa đơn sẽ được tạo mới hoặc cập nhật tự động sau khi lưu.</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

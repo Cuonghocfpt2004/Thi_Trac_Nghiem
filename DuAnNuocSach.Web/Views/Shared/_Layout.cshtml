@@ -1,0 +1,210 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var currentSection = currentController switch
+    {
+        "Customers" => "customers",
+        "MeterReadings" => "meter-readings",
+        "Bills" => "bills",
+        "Reports" => "reports",
+        "Dashboard" => "dashboard",
+        "Users" => "users",
+        _ => "home"
+    };
+
+    var roleLabel = !isAuthenticated
+        ? "Sẵn sàng sử dụng"
+        : User.IsInRole(RoleNames.Admin)
+            ? "Quản trị viên"
+            : User.IsInRole(RoleNames.Staff)
+                ? "Nhân viên"
+                : "Người dùng";
+
+    var workspaceTitle = currentSection switch
+    {
+        "dashboard" => "Trung tâm điều hành",
+        "customers" => "Quản lý khách hàng",
+        "meter-readings" => "Ghi nhận chỉ số",
+        "bills" => "Quản lý hóa đơn",
+        "reports" => "Báo cáo và phân tích",
+        "users" => "Quản lý nhân sự",
+        _ => "Tổng quan hệ thống"
+    };
+
+    var workspaceDescription = currentSection switch
+    {
+        "dashboard" => "Theo dõi nhanh vận hành, doanh thu, tiêu thụ và tác vụ cần xử lý trong cùng một màn hình.",
+        "customers" => "Quản lý hồ sơ, tra cứu nhanh và duy trì dữ liệu khách hàng nhất quán cho nghiệp vụ thu phí.",
+        "meter-readings" => "Kiểm soát quy trình nhập chỉ số, đối chiếu tiêu thụ và chuẩn bị dữ liệu cho tính cước.",
+        "bills" => "Theo dõi phát hành, thanh toán và toàn bộ tình trạng hóa đơn theo từng kỳ thu phí.",
+        "reports" => "Tổng hợp số liệu điều hành để đánh giá doanh thu, công nợ và hiệu suất vận hành.",
+        "users" => "Quản trị tài khoản, vai trò và trạng thái hoạt động của đội ngũ nhân viên.",
+        _ => "Không gian lối vào tập trung cho các nghiệp vụ cốt lõi của hệ thống nước sạch."
+    };
+
+    var pageTitle = ViewData["Title"]?.ToString() ?? workspaceTitle;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle | Nước Sạch Smart Billing</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/NuocSach.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="app-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="sidebar-panel">
+                <a class="brand-lockup brand-lockup-sidebar" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">NS</span>
+                    <span class="brand-copy">
+                        <strong class="brand-title">Nước Sạch Smart Billing</strong>
+                        <small class="brand-subtitle">Bảng điều phối tập trung cho vận hành thu phí nước sạch</small>
+                    </span>
+                </a>
+
+                <section class="sidebar-summary">
+                    <span class="section-kicker">TRẠNG THÁI PHIÊN</span>
+                    <strong>@roleLabel</strong>
+                    <p class="mb-0">@(isAuthenticated ? "Đang sẵn sàng cho các tác vụ nghiệp vụ, cập nhật chỉ số và xử lý hóa đơn." : "Đăng nhập để truy cập toàn bộ khu vực điều hành.")</p>
+                </section>
+
+                <nav class="sidebar-nav">
+                    <a class="sidebar-link @(currentSection == "home" ? "active" : null)" asp-controller="Home" asp-action="Index">
+                        <span class="sidebar-link-label">Tổng quan</span>
+                        <small>Cửa vào hệ thống</small>
+                    </a>
+
+                    @if (isAuthenticated)
+                    {
+                        <a class="sidebar-link @(currentSection == "dashboard" ? "active" : null)" asp-controller="Dashboard" asp-action="Index">
+                            <span class="sidebar-link-label">Điều hành</span>
+                            <small>Tổng hợp vận hành</small>
+                        </a>
+                        <a class="sidebar-link @(currentSection == "customers" ? "active" : null)" asp-controller="Customers" asp-action="Index">
+                            <span class="sidebar-link-label">Khách hàng</span>
+                            <small>Hồ sơ và trạng thái</small>
+                        </a>
+                        <a class="sidebar-link @(currentSection == "meter-readings" ? "active" : null)" asp-controller="MeterReadings" asp-action="Index">
+                            <span class="sidebar-link-label">Chỉ số nước</span>
+                            <small>Nhập và đối chiếu kỳ</small>
+                        </a>
+                        <a class="sidebar-link @(currentSection == "bills" ? "active" : null)" asp-controller="Bills" asp-action="Index">
+                            <span class="sidebar-link-label">Hóa đơn</span>
+                            <small>Phát hành và thanh toán</small>
+                        </a>
+                        <a class="sidebar-link @(currentSection == "reports" ? "active" : null)" asp-controller="Reports" asp-action="Index">
+                            <span class="sidebar-link-label">Báo cáo</span>
+                            <small>Doanh thu và công nợ</small>
+                        </a>
+                    }
+
+                    @if (User.IsInRole(RoleNames.Admin))
+                    {
+                        <a class="sidebar-link @(currentSection == "users" ? "active" : null)" asp-controller="Users" asp-action="Index">
+                            <span class="sidebar-link-label">Nhân viên</span>
+                            <small>Tài khoản và vai trò</small>
+                        </a>
+                    }
+                </nav>
+
+                <div class="sidebar-footer">
+                    <span class="pill-label">Luồng làm việc</span>
+                    <p class="mb-0">Khách hàng -> Chỉ số -> Hóa đơn -> Theo dõi thanh toán</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="topbar-heading">
+                    <span class="eyebrow">TRANG QUẢN LÝ</span>
+                    <h1>@pageTitle</h1>
+                    <p>@workspaceDescription</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="workspace-chip">
+                        <span class="workspace-chip-label">Phân hệ</span>
+                        <strong>@workspaceTitle</strong>
+                    </div>
+
+                    <div class="header-actions">
+                        <span class="role-pill">@roleLabel</span>
+                        @if (isAuthenticated)
+                        {
+                            <span class="user-pill">@User.GetFullName()</span>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="mb-0">
+                                <button type="submit" class="btn btn-sm btn-outline-green">Đăng xuất</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-sm btn-primary-green" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                        }
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <div class="workspace-overview">
+                    <div class="workspace-overview-copy">
+                        <span class="section-kicker">KHUNG ĐIỀU HƯỚNG</span>
+                        <strong>@workspaceTitle</strong>
+                        <p class="mb-0">@workspaceDescription</p>
+                    </div>
+
+                    <div class="workspace-overview-links">
+                        <a class="header-category @(currentSection == "home" ? "active" : null)" asp-controller="Home" asp-action="Index">Tổng quan</a>
+                        @if (isAuthenticated)
+                        {
+                            <a class="header-category @(currentSection == "dashboard" ? "active" : null)" asp-controller="Dashboard" asp-action="Index">Điều hành</a>
+                            <a class="header-category @(currentSection == "customers" ? "active" : null)" asp-controller="Customers" asp-action="Index">Khách hàng</a>
+                            <a class="header-category @(currentSection == "meter-readings" ? "active" : null)" asp-controller="MeterReadings" asp-action="Index">Chỉ số</a>
+                            <a class="header-category @(currentSection == "bills" ? "active" : null)" asp-controller="Bills" asp-action="Index">Hóa đơn</a>
+                            <a class="header-category @(currentSection == "reports" ? "active" : null)" asp-controller="Reports" asp-action="Index">Báo cáo</a>
+                        }
+                    </div>
+                </div>
+
+                <div class="page-shell">
+                    @if (TempData["SuccessMessage"] is string successMessage)
+                    {
+                        <div class="alert alert-success alert-soft" role="alert">@successMessage</div>
+                    }
+
+                    @if (TempData["ErrorMessage"] is string errorMessage)
+                    {
+                        <div class="alert alert-danger alert-soft" role="alert">@errorMessage</div>
+                    }
+
+                    @RenderBody()
+                </div>
+            </main>
+
+            <footer class="footer-note">
+                <div class="footer-panel">
+                    <div>
+                        <strong class="footer-title">Nước Sạch Smart Billing</strong>
+                        <p class="mb-0">Giao diện điều hành mới theo phong cách admin dashboard, tập trung vào tính rõ ràng, tốc độ thao tác và khả năng theo dõi nghiệp vụ.</p>
+                    </div>
+                    <div class="footer-links">
+                        <span class="footer-link-pill">Tập trung dữ liệu</span>
+                        <span class="footer-link-pill">Luồng thao tác rõ</span>
+                        <span class="footer-link-pill">Quản lý một màn hình</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

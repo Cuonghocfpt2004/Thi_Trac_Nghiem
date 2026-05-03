@@ -1,0 +1,82 @@
+@model IReadOnlyList<MeterReading>
+@{
+    ViewData["Title"] = "Chỉ số nước";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">CẬP NHẬT CHỈ SỐ</span>
+        <h1>Quản lý dữ liệu tiêu thụ nước</h1>
+        <p>Nhập, kiểm tra và hiệu chỉnh chỉ số nước theo từng khách hàng và từng kỳ tính cước để đảm bảo hóa đơn chính xác.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-accent" asp-action="Create">Thêm bản ghi chỉ số</a>
+    </div>
+</section>
+
+<section class="filter-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-lg-6">
+            <label class="form-label">Từ khóa tra cứu</label>
+            <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control" placeholder="Mã khách hàng, họ tên, số đồng hồ..." />
+        </div>
+        <div class="col-lg-3">
+            <label class="form-label">Kỳ tính cước</label>
+            <input type="month" name="month" value="@ViewBag.Month" class="form-control" />
+        </div>
+        <div class="col-lg-3 d-flex gap-2">
+            <button type="submit" class="btn btn-outline-dark w-100">Lọc dữ liệu</button>
+            <a class="btn btn-outline-secondary w-100" asp-action="Index">Xóa lọc</a>
+        </div>
+    </form>
+</section>
+
+<section class="content-card">
+    <div class="data-toolbar">
+        <div>
+            <strong>@Model.Count bản ghi chỉ số</strong>
+            <span>Mỗi bản ghi là cơ sở để hệ thống tự động tính tiền nước và cập nhật hóa đơn tương ứng.</span>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Kỳ</th>
+                    <th>Khách hàng</th>
+                    <th>Chỉ số cũ</th>
+                    <th>Chỉ số mới</th>
+                    <th>Tiêu thụ</th>
+                    <th>Tổng tiền</th>
+                    <th>Người ghi</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reading in Model)
+                {
+                    <tr>
+                        <td>@reading.BillingMonth.ToString("MM/yyyy")</td>
+                        <td>
+                            <strong>@reading.Customer?.FullName</strong>
+                            <div class="text-muted small">@reading.Customer?.CustomerCode</div>
+                        </td>
+                        <td>@reading.PreviousIndex</td>
+                        <td>@reading.CurrentIndex</td>
+                        <td>@reading.Consumption m3</td>
+                        <td>@reading.TotalAmount.ToString("N0") đ</td>
+                        <td>@reading.RecordedByUser?.FullName</td>
+                        <td class="text-end">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@reading.Id">Chỉnh sửa</a>
+                                <form asp-action="Delete" asp-route-id="@reading.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm" onclick="return confirm('Bạn có chắc muốn xóa bản ghi chỉ số này?');">Xóa</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

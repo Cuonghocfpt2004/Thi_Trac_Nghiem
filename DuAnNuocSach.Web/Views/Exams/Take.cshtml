@@ -1,0 +1,104 @@
+﻿@model ThiTracNghiem.Web.Models.Exams.TakeExamViewModel
+@{
+    ViewData["Title"] = "Thực hiện xử lý";
+}
+
+<section class="page-heading">
+    <div>
+        <span class="section-kicker">THỰC HIỆN XỬ LÝ</span>
+        <h1>@Model.SessionTitle</h1>
+        <p class="text-secondary mb-0">@Model.SubjectName â€¢ bắt đầu lúc @Model.StartedAt.ToString("dd/MM/yyyy HH:mm")</p>
+    </div>
+    <div class="timer-box">
+        <span>Thời gian còn lại</span>
+        <strong id="countdown">@TimeSpan.FromSeconds(Model.RemainingSeconds).ToString(@"hh\:mm\:ss")</strong>
+    </div>
+</section>
+
+<section class="exam-summary-bar mb-4">
+    <article>
+        <span>Tổng số mục</span>
+        <strong>@Model.Questions.Count</strong>
+    </article>
+    <article>
+        <span>Chế độ</span>
+        <strong>Ngẫu nhiên theo cấu hình</strong>
+    </article>
+    <article>
+        <span>Lưu ý</span>
+        <strong>Phiên sẽ hoàn tất khi hết thời gian</strong>
+    </article>
+</section>
+
+<form asp-action="Submit" method="post" id="exam-form">
+    <input asp-for="AttemptId" type="hidden" />
+    <div class="question-stack">
+        @for (var index = 0; index < Model.Questions.Count; index++)
+        {
+            var question = Model.Questions[index];
+            <section class="content-card question-card">
+                <input asp-for="Questions[index].AttemptQuestionId" type="hidden" value="@question.AttemptQuestionId" />
+                <div class="question-card-head">
+                    <div>
+                        <span class="mini-kicker">MỤC @question.DisplayOrder</span>
+                        <h2 class="h5 mb-0 mt-2">@question.Prompt</h2>
+                    </div>
+                    <span class="pill-label">@question.Points đơn vị</span>
+                </div>
+
+                @if (question.Type == QuestionType.MultipleChoice)
+                {
+                    <div class="option-list mt-3">
+                        @for (var optionIndex = 0; optionIndex < question.Options.Count; optionIndex++)
+                        {
+                            <label class="option-item">
+                                <input asp-for="Questions[index].SelectedOptionIndex" type="radio" value="@optionIndex" />
+                                <span>@question.Options[optionIndex]</span>
+                            </label>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <label class="form-label">Nhập giá trị</label>
+                    <input asp-for="Questions[index].AnswerText" class="form-control" />
+                }
+            </section>
+        }
+    </div>
+
+    <div class="sticky-submit">
+        <div class="submit-bar">
+            <span>Kiểm tra lại trước khi hoàn tất.</span>
+            <button type="submit" class="btn btn-accent btn-lg">Hoàn tất xử lý</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        (() => {
+            const countdown = document.getElementById("countdown");
+            const form = document.getElementById("exam-form");
+            let remaining = @Model.RemainingSeconds;
+
+            const tick = () => {
+                const hours = String(Math.floor(remaining / 3600)).padStart(2, "0");
+                const minutes = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+                const seconds = String(remaining % 60).padStart(2, "0");
+                countdown.textContent = `${hours}:${minutes}:${seconds}`;
+
+                if (remaining <= 0) {
+                    form.submit();
+                    return;
+                }
+
+                remaining -= 1;
+                window.setTimeout(tick, 1000);
+            };
+
+            tick();
+        })();
+    </script>
+}
+

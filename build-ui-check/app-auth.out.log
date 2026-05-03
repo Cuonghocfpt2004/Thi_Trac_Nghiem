@@ -1,0 +1,64 @@
+Using launch settings from DuAnNuocSach.Web\Properties\launchSettings.json...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (31ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (39ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+      IF EXISTS
+          (SELECT *
+           FROM [sys].[objects] o
+           WHERE [o].[type] = 'U'
+           AND [o].[is_ms_shipped] = 0
+           AND [o].[object_id] NOT IN (SELECT [ep].[major_id]
+              FROM [sys].[extended_properties] AS [ep]
+              WHERE [ep].[minor_id] = 0
+                  AND [ep].[class] = 1
+                  AND [ep].[name] = N'microsoft_database_tools_support'
+          )
+      )
+      SELECT 1 ELSE SELECT 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [Users] AS [u]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [Users] AS [u]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice]
+      FROM [Customers] AS [c]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice]
+      FROM [Customers] AS [c]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [m].[CustomerId], [m].[BillingMonth]
+      FROM [MeterReadings] AS [m]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [w].[Id], [w].[Amount], [w].[BillCode], [w].[BillingMonth], [w].[CreatedAt], [w].[CustomerId], [w].[DueDate], [w].[IsPaid], [w].[MeterReadingId], [w].[Note], [w].[PaidAt]
+      FROM [WaterBills] AS [w]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice]
+      FROM [MeterReadings] AS [m]
+      INNER JOIN [Customers] AS [c] ON [m].[CustomerId] = [c].[Id]
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5016
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Admin\OneDrive\Máy tính\SP_Chi_Diem\BTL\D1_nuoc_sach\DuAnNuocSach.Web
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (18ms) [Parameters=[@normalizedUsername='?' (Size = 50)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND LOWER([u].[Username]) = @normalizedUsername

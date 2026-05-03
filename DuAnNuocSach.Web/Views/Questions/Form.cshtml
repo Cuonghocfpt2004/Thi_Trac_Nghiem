@@ -1,0 +1,134 @@
+﻿@model ThiTracNghiem.Web.Models.Questions.QuestionFormViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "Sửa mục dữ liệu" : "Tạo mục dữ liệu";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">NGÂN HÀNG DỮ LIỆU</span>
+        <h1>@Html.Raw(ViewData["Title"])</h1>
+        <p>Nhập nội dung rõ ràng và có ghi chú để người vận hành dễ theo dõi.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Quay lại</a>
+    </div>
+</section>
+
+<section class="form-shell">
+    <div class="form-shell-grid">
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post" id="question-form">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="SubjectId" class="form-label">Danh mục</label>
+                    <select asp-for="SubjectId" class="form-select" asp-items="ViewBag.SubjectOptions">
+                        <option value="">-- Chọn danh mục --</option>
+                    </select>
+                    <span asp-validation-for="SubjectId" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Type" class="form-label">Loại mục dữ liệu</label>
+                    <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<QuestionType>()"></select>
+                    <span asp-validation-for="Type" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Points" class="form-label">Trọng số</label>
+                    <input asp-for="Points" class="form-control" />
+                    <span asp-validation-for="Points" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Content" class="form-label">Nội dung mục dữ liệu</label>
+                    <textarea asp-for="Content" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Explanation" class="form-label">Ghi chú</label>
+                    <textarea asp-for="Explanation" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Explanation" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-1" data-choice-block>
+                <div class="col-md-6">
+                    <label class="form-label">Tùy chọn 1</label>
+                    <input asp-for="Options[0].Content" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Tùy chọn 2</label>
+                    <input asp-for="Options[1].Content" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Tùy chọn 3</label>
+                    <input asp-for="Options[2].Content" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Tùy chọn 4</label>
+                    <input asp-for="Options[3].Content" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="CorrectOptionIndex" class="form-label">Tùy chọn chính xác</label>
+                    <select asp-for="CorrectOptionIndex" class="form-select">
+                        <option value="">-- Chọn tùy chọn chính xác --</option>
+                        <option value="0">Tùy chọn 1</option>
+                        <option value="1">Tùy chọn 2</option>
+                        <option value="2">Tùy chọn 3</option>
+                        <option value="3">Tùy chọn 4</option>
+                    </select>
+                    <span asp-validation-for="CorrectOptionIndex" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mt-3" data-short-answer-block>
+                <label asp-for="CorrectTextAnswer" class="form-label">Giá trị chính xác</label>
+                <input asp-for="CorrectTextAnswer" class="form-control" />
+                <span asp-validation-for="CorrectTextAnswer" class="text-danger"></span>
+            </div>
+
+            <div class="mt-3">
+                <div class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">Mục dữ liệu đang hoạt động</label>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-accent">Lưu mục dữ liệu</button>
+                <a class="btn btn-outline-dark" asp-action="Index" asp-route-subjectId="@Model.SubjectId">Hủy</a>
+            </div>
+        </form>
+
+        <aside class="form-side-note">
+            <span class="section-kicker">GỢI Ý</span>
+            <h2>Cách tạo mục dữ liệu tốt</h2>
+            <ul class="feature-list">
+                <li>Mỗi mục chỉ nên mô tả một thông tin chính.</li>
+                <li>Các tùy chọn nên rõ ràng và không gây hiểu nhầm.</li>
+                <li>Ghi chú giúp người dùng hiểu cách sử dụng hoặc kiểm tra.</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const typeSelect = document.getElementById("Type");
+            const choiceBlock = document.querySelector("[data-choice-block]");
+            const shortAnswerBlock = document.querySelector("[data-short-answer-block]");
+
+            const updateVisibility = () => {
+                const isShortAnswer = typeSelect.value === "@((int)QuestionType.ShortAnswer)";
+                choiceBlock.style.display = isShortAnswer ? "none" : "";
+                shortAnswerBlock.style.display = isShortAnswer ? "" : "none";
+            };
+
+            updateVisibility();
+            typeSelect.addEventListener("change", updateVisibility);
+        })();
+    </script>
+}
+

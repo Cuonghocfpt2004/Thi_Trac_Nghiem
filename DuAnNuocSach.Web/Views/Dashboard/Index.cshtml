@@ -1,0 +1,273 @@
+@model ThiTracNghiem.Web.Models.Dashboard.DashboardViewModel
+@{
+    ViewData["Title"] = "Trung tâm điều hành";
+
+    var collectionRate = Model.RevenueThisMonth <= 0
+        ? 0
+        : Math.Round((Model.CollectedAmountThisMonth / Model.RevenueThisMonth) * 100m, 1);
+
+    var readingCoverage = Model.CustomerCount <= 0
+        ? 0
+        : Math.Min(100, (int)Math.Round((double)Model.ReadingCountThisMonth / Model.CustomerCount * 100));
+
+    var outstandingAmount = Math.Max(0, Model.RevenueThisMonth - Model.CollectedAmountThisMonth);
+}
+
+<section class="board-card hero-panel-premium collection-card">
+    <div class="dashboard-split">
+        <div>
+            <div class="hero-badges">
+                <span class="eyebrow">BẢNG ĐIỀU PHỐI</span>
+                <span class="hero-chip">Vai trò: @Model.Role</span>
+                <span class="hero-chip">Nhịp xử lý tháng hiện tại</span>
+            </div>
+
+            <h1 class="display-subtitle">Xin chào, @Model.DisplayName</h1>
+            <p class="lead-copy dashboard-lead">
+                Toàn bộ nghiệp vụ chính được gom về một mặt bằng quản lý: khách hàng, chỉ số, hóa đơn và báo cáo.
+                Mục tiêu của trang này là giúp bạn nhìn ra việc gì đang ổn, việc gì đang chậm và cần xử lý tiếp theo.
+            </p>
+
+            <div class="summary-grid">
+                <article class="summary-card">
+                    <span class="metric-label">Doanh thu phát sinh</span>
+                    <div class="big-number">@Model.RevenueThisMonth.ToString("N0")</div>
+                    <p class="mb-0 sub-number">đ trong tháng hiện tại</p>
+                </article>
+                <article class="summary-card">
+                    <span class="metric-label">Đã thu</span>
+                    <div class="big-number">@Model.CollectedAmountThisMonth.ToString("N0")</div>
+                    <p class="mb-0 sub-number">đã xử lý @collectionRate% dòng tiền</p>
+                </article>
+            </div>
+        </div>
+
+        <aside class="admin-note-card">
+            <span class="section-kicker">TRỌNG TÂM HÔM NAY</span>
+            <div class="status-list mt-3">
+                <li>
+                    <span>Tỷ lệ thu trong tháng</span>
+                    <strong>@collectionRate%</strong>
+                </li>
+                <li>
+                    <span>Độ phủ ghi chỉ số</span>
+                    <strong>@readingCoverage%</strong>
+                </li>
+                <li>
+                    <span>Hóa đơn chưa thu</span>
+                    <strong>@Model.UnpaidBillCount hồ sơ</strong>
+                </li>
+                <li>
+                    <span>Công nợ tạm tính</span>
+                    <strong>@outstandingAmount.ToString("N0") đ</strong>
+                </li>
+            </div>
+
+            <div class="mt-4">
+                <span class="section-kicker">TIẾN ĐỘ THU PHÍ</span>
+                <div class="progress-rail mt-2">
+                    <span class="progress-value" style="width:@collectionRate%;"></span>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <span class="section-kicker">TIẾN ĐỘ GHI CHỈ SỐ</span>
+                <div class="progress-rail mt-2">
+                    <span class="progress-value" style="width:@readingCoverage%;"></span>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<div class="metrics-grid">
+    <article class="metric-card">
+        <span class="metric-label">Nhân viên</span>
+        <strong>@Model.EmployeeCount</strong>
+        <p class="mb-0">Tài khoản nội bộ đang hoạt động.</p>
+    </article>
+    <article class="metric-card">
+        <span class="metric-label">Khách hàng</span>
+        <strong>@Model.CustomerCount</strong>
+        <p class="mb-0">Hồ sơ đang phục vụ trên hệ thống.</p>
+    </article>
+    <article class="metric-card">
+        <span class="metric-label">Chỉ số tháng này</span>
+        <strong>@Model.ReadingCountThisMonth</strong>
+        <p class="mb-0">Bản ghi tiêu thụ đã được cập nhật.</p>
+    </article>
+    <article class="metric-card">
+        <span class="metric-label">Cá nhân đã nhập</span>
+        <strong>@Model.MyReadingsThisMonth</strong>
+        <p class="mb-0">Phiếu chỉ số do bạn trực tiếp xử lý.</p>
+    </article>
+</div>
+
+<div class="dashboard-triple">
+    <section class="content-card">
+        <div class="data-toolbar">
+            <div>
+                <span class="section-kicker">LỐI TẮT NGHIỆP VỤ</span>
+                <strong>Đi nhanh tới đúng tác vụ</strong>
+                <span>Giảm số lần chuyển màn hình cho các thao tác lặp lại hằng ngày.</span>
+            </div>
+        </div>
+
+        <div class="quick-link-grid">
+            <a class="quick-link-card" asp-controller="Customers" asp-action="Index">
+                <span class="insight-tag">Khách hàng</span>
+                <strong>Quản lý hồ sơ</strong>
+                <p class="mb-0">Tra cứu, mở hồ sơ và kiểm soát trạng thái sử dụng nước.</p>
+            </a>
+            <a class="quick-link-card" asp-controller="MeterReadings" asp-action="Create">
+                <span class="insight-tag">Chỉ số</span>
+                <strong>Thêm bản ghi mới</strong>
+                <p class="mb-0">Nhập kỳ mới, kiểm tra tiêu thụ và chuẩn bị cho tính cước.</p>
+            </a>
+            <a class="quick-link-card" asp-controller="Bills" asp-action="Index">
+                <span class="insight-tag">Hóa đơn</span>
+                <strong>Theo dõi thanh toán</strong>
+                <p class="mb-0">Ưu tiên các hóa đơn chưa thu và cập nhật trạng thái ngay.</p>
+            </a>
+            <a class="quick-link-card" asp-controller="Reports" asp-action="Index">
+                <span class="insight-tag">Báo cáo</span>
+                <strong>Xem tổng hợp doanh thu</strong>
+                <p class="mb-0">Lọc kỳ báo cáo, công nợ và bức tranh thu phí tổng thể.</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <div class="data-toolbar">
+            <div>
+                <span class="section-kicker">CHỈ BÁO VẬN HÀNH</span>
+                <strong>Đọc nhanh tình trạng tháng này</strong>
+                <span>Nhìn các tỷ lệ chính để quyết định nên đẩy luồng nào trước.</span>
+            </div>
+        </div>
+
+        <div class="insight-list">
+            <article class="insight-card">
+                <span class="metric-label">Tỷ lệ thu phí</span>
+                <strong>@collectionRate%</strong>
+                <p class="mb-0">Mức chuyển đổi từ hóa đơn phát sinh sang tiền đã thu.</p>
+            </article>
+            <article class="insight-card">
+                <span class="metric-label">Độ phủ chỉ số</span>
+                <strong>@readingCoverage%</strong>
+                <p class="mb-0">Tỷ lệ khách hàng đã có bản ghi chỉ số trong kỳ.</p>
+            </article>
+            <article class="insight-card">
+                <span class="metric-label">Hóa đơn tồn</span>
+                <strong>@Model.UnpaidBillCount</strong>
+                <p class="mb-0">Khối lượng hồ sơ cần tiếp tục theo dõi thanh toán.</p>
+            </article>
+            <article class="insight-card">
+                <span class="metric-label">Công việc cá nhân</span>
+                <strong>@Model.MyReadingsThisMonth</strong>
+                <p class="mb-0">Số bản ghi bạn đã trực tiếp cập nhật trong tháng.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <div class="data-toolbar">
+            <div>
+                <span class="section-kicker">NHỊP XỬ LÝ</span>
+                <strong>Biểu diễn tương đối theo nhóm</strong>
+                <span>So sánh nhanh quy mô các luồng chính mà không cần rời dashboard.</span>
+            </div>
+        </div>
+
+        <div class="mini-chart">
+            <div class="mini-bar">
+                <span style="height: @(Math.Max(20, Model.EmployeeCount * 8))px;"></span>
+                <strong>Nhân sự</strong>
+            </div>
+            <div class="mini-bar">
+                <span style="height: @(Math.Max(40, Math.Min(160, Model.CustomerCount / 2 + 30)))px;"></span>
+                <strong>Khách hàng</strong>
+            </div>
+            <div class="mini-bar">
+                <span style="height: @(Math.Max(30, Math.Min(160, Model.ReadingCountThisMonth * 6)))px;"></span>
+                <strong>Chỉ số</strong>
+            </div>
+            <div class="mini-bar">
+                <span style="height: @(Math.Max(26, Math.Min(160, Model.UnpaidBillCount * 8)))px;"></span>
+                <strong>Công nợ</strong>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-6">
+        <section class="content-card h-100">
+            <div class="data-toolbar">
+                <div>
+                    <span class="section-kicker">CHỈ SỐ GẦN ĐÂY</span>
+                    <strong>8 bản ghi mới nhất</strong>
+                    <span>Quan sát nhanh tiến độ nhập số và biến động tiêu thụ theo từng khách hàng.</span>
+                </div>
+            </div>
+
+            @if (!Model.RecentReadings.Any())
+            {
+                <p class="text-secondary mb-0">Chưa có bản ghi chỉ số mới trong hệ thống.</p>
+            }
+            else
+            {
+                <div class="stack-list">
+                    @foreach (var reading in Model.RecentReadings)
+                    {
+                        <article class="stack-item stack-item-rich">
+                            <div>
+                                <div class="stack-meta">
+                                    <span class="mini-kicker">Kỳ @reading.BillingMonth.ToString("MM/yyyy")</span>
+                                    <span>@reading.RecordedAt.ToString("dd/MM/yyyy HH:mm")</span>
+                                </div>
+                                <strong>@reading.Customer?.FullName</strong>
+                                <p class="mb-1 text-secondary">Chỉ số cũ: @reading.PreviousIndex | Chỉ số mới: @reading.CurrentIndex | Tiêu thụ: @reading.Consumption m3</p>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+
+    <div class="col-xl-6">
+        <section class="content-card h-100">
+            <div class="data-toolbar">
+                <div>
+                    <span class="section-kicker">HÓA ĐƠN GẦN ĐÂY</span>
+                    <strong>8 hóa đơn mới nhất</strong>
+                    <span>Theo dõi ngay trạng thái thanh toán và giá trị hóa đơn theo từng khách hàng.</span>
+                </div>
+            </div>
+
+            @if (!Model.RecentBills.Any())
+            {
+                <p class="text-secondary mb-0">Chưa có hóa đơn mới trong hệ thống.</p>
+            }
+            else
+            {
+                <div class="stack-list">
+                    @foreach (var bill in Model.RecentBills)
+                    {
+                        <article class="stack-item stack-item-rich">
+                            <div>
+                                <div class="stack-meta">
+                                    <span class="mini-kicker">@bill.BillCode</span>
+                                    <span>@(bill.IsPaid ? "Đã thanh toán" : "Chưa thanh toán")</span>
+                                </div>
+                                <strong>@bill.Customer?.FullName</strong>
+                                <p class="mb-1 text-secondary">Kỳ @bill.BillingMonth.ToString("MM/yyyy") | Tổng tiền: @bill.Amount.ToString("N0") đ</p>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+</div>

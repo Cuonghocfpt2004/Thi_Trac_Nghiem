@@ -1,0 +1,512 @@
+Using launch settings from DuAnNuocSach.Web\Properties\launchSettings.json...
+Building...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (29ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (37ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+      IF EXISTS
+          (SELECT *
+           FROM [sys].[objects] o
+           WHERE [o].[type] = 'U'
+           AND [o].[is_ms_shipped] = 0
+           AND [o].[object_id] NOT IN (SELECT [ep].[major_id]
+              FROM [sys].[extended_properties] AS [ep]
+              WHERE [ep].[minor_id] = 0
+                  AND [ep].[class] = 1
+                  AND [ep].[name] = N'microsoft_database_tools_support'
+          )
+      )
+      SELECT 1 ELSE SELECT 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [Users] AS [u]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (22ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (Size = 100), @p2='?' (Size = 150), @p3='?' (Size = 20), @p4='?' (Size = 150), @p5='?' (DbType = Boolean), @p6='?' (Size = 500), @p7='?' (Size = 20), @p8='?' (Size = 20), @p9='?' (Size = 50), @p10='?' (DbType = DateTime2), @p11='?' (Size = 100), @p12='?' (Size = 150), @p13='?' (Size = 20), @p14='?' (Size = 150), @p15='?' (DbType = Boolean), @p16='?' (Size = 500), @p17='?' (Size = 20), @p18='?' (Size = 20), @p19='?' (Size = 50), @p20='?' (DbType = DateTime2), @p21='?' (Size = 100), @p22='?' (Size = 150), @p23='?' (Size = 20), @p24='?' (Size = 150), @p25='?' (DbType = Boolean), @p26='?' (Size = 500), @p27='?' (Size = 20), @p28='?' (Size = 20), @p29='?' (Size = 50), @p30='?' (DbType = DateTime2), @p31='?' (Size = 100), @p32='?' (Size = 150), @p33='?' (Size = 20), @p34='?' (Size = 150), @p35='?' (DbType = Boolean), @p36='?' (Size = 500), @p37='?' (Size = 20), @p38='?' (Size = 20), @p39='?' (Size = 50)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      MERGE [Users] USING (
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, 0),
+      (@p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, 1),
+      (@p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, 2),
+      (@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39, 3)) AS i ([CreatedAt], [Department], [Email], [EmployeeCode], [FullName], [IsActive], [PasswordHash], [PhoneNumber], [Role], [Username], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([CreatedAt], [Department], [Email], [EmployeeCode], [FullName], [IsActive], [PasswordHash], [PhoneNumber], [Role], [Username])
+      VALUES (i.[CreatedAt], i.[Department], i.[Email], i.[EmployeeCode], i.[FullName], i.[IsActive], i.[PasswordHash], i.[PhoneNumber], i.[Role], i.[Username])
+      OUTPUT INSERTED.[Id], i._Position;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [Users] AS [u]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice]
+      FROM [Customers] AS [c]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@p0='?' (Size = 250), @p1='?' (DbType = DateTime2), @p2='?' (Size = 20), @p3='?' (Size = 150), @p4='?' (DbType = Boolean), @p5='?' (Size = 50), @p6='?' (Size = 1000), @p7='?' (Size = 20), @p8='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p9='?' (Size = 250), @p10='?' (DbType = DateTime2), @p11='?' (Size = 20), @p12='?' (Size = 150), @p13='?' (DbType = Boolean), @p14='?' (Size = 50), @p15='?' (Size = 1000), @p16='?' (Size = 20), @p17='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p18='?' (Size = 250), @p19='?' (DbType = DateTime2), @p20='?' (Size = 20), @p21='?' (Size = 150), @p22='?' (DbType = Boolean), @p23='?' (Size = 50), @p24='?' (Size = 1000), @p25='?' (Size = 20), @p26='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p27='?' (Size = 250), @p28='?' (DbType = DateTime2), @p29='?' (Size = 20), @p30='?' (Size = 150), @p31='?' (DbType = Boolean), @p32='?' (Size = 50), @p33='?' (Size = 1000), @p34='?' (Size = 20), @p35='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p36='?' (Size = 250), @p37='?' (DbType = DateTime2), @p38='?' (Size = 20), @p39='?' (Size = 150), @p40='?' (DbType = Boolean), @p41='?' (Size = 50), @p42='?' (Size = 1000), @p43='?' (Size = 20), @p44='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p45='?' (Size = 250), @p46='?' (DbType = DateTime2), @p47='?' (Size = 20), @p48='?' (Size = 150), @p49='?' (DbType = Boolean), @p50='?' (Size = 50), @p51='?' (Size = 1000), @p52='?' (Size = 20), @p53='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p54='?' (Size = 250), @p55='?' (DbType = DateTime2), @p56='?' (Size = 20), @p57='?' (Size = 150), @p58='?' (DbType = Boolean), @p59='?' (Size = 50), @p60='?' (Size = 1000), @p61='?' (Size = 20), @p62='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p63='?' (Size = 250), @p64='?' (DbType = DateTime2), @p65='?' (Size = 20), @p66='?' (Size = 150), @p67='?' (DbType = Boolean), @p68='?' (Size = 50), @p69='?' (Size = 1000), @p70='?' (Size = 20), @p71='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p72='?' (Size = 250), @p73='?' (DbType = DateTime2), @p74='?' (Size = 20), @p75='?' (Size = 150), @p76='?' (DbType = Boolean), @p77='?' (Size = 50), @p78='?' (Size = 1000), @p79='?' (Size = 20), @p80='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p81='?' (Size = 250), @p82='?' (DbType = DateTime2), @p83='?' (Size = 20), @p84='?' (Size = 150), @p85='?' (DbType = Boolean), @p86='?' (Size = 50), @p87='?' (Size = 1000), @p88='?' (Size = 20), @p89='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p90='?' (Size = 250), @p91='?' (DbType = DateTime2), @p92='?' (Size = 20), @p93='?' (Size = 150), @p94='?' (DbType = Boolean), @p95='?' (Size = 50), @p96='?' (Size = 1000), @p97='?' (Size = 20), @p98='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p99='?' (Size = 250), @p100='?' (DbType = DateTime2), @p101='?' (Size = 20), @p102='?' (Size = 150), @p103='?' (DbType = Boolean), @p104='?' (Size = 50), @p105='?' (Size = 1000), @p106='?' (Size = 20), @p107='?' (Precision = 18) (Scale = 2) (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      MERGE [Customers] USING (
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, 0),
+      (@p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, 1),
+      (@p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, 2),
+      (@p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35, 3),
+      (@p36, @p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44, 4),
+      (@p45, @p46, @p47, @p48, @p49, @p50, @p51, @p52, @p53, 5),
+      (@p54, @p55, @p56, @p57, @p58, @p59, @p60, @p61, @p62, 6),
+      (@p63, @p64, @p65, @p66, @p67, @p68, @p69, @p70, @p71, 7),
+      (@p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79, @p80, 8),
+      (@p81, @p82, @p83, @p84, @p85, @p86, @p87, @p88, @p89, 9),
+      (@p90, @p91, @p92, @p93, @p94, @p95, @p96, @p97, @p98, 10),
+      (@p99, @p100, @p101, @p102, @p103, @p104, @p105, @p106, @p107, 11)) AS i ([Address], [CreatedAt], [CustomerCode], [FullName], [IsActive], [MeterSerial], [Note], [PhoneNumber], [UnitPrice], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([Address], [CreatedAt], [CustomerCode], [FullName], [IsActive], [MeterSerial], [Note], [PhoneNumber], [UnitPrice])
+      VALUES (i.[Address], i.[CreatedAt], i.[CustomerCode], i.[FullName], i.[IsActive], i.[MeterSerial], i.[Note], i.[PhoneNumber], i.[UnitPrice])
+      OUTPUT INSERTED.[Id], i._Position;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice]
+      FROM [Customers] AS [c]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [m].[CustomerId], [m].[BillingMonth]
+      FROM [MeterReadings] AS [m]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (32ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (Size = 1000), @p5='?' (DbType = Int32), @p6='?' (DbType = DateTime2), @p7='?' (DbType = Int32), @p8='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p9='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p10='?' (DbType = DateTime2), @p11='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = Int32), @p14='?' (Size = 1000), @p15='?' (DbType = Int32), @p16='?' (DbType = DateTime2), @p17='?' (DbType = Int32), @p18='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p19='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p20='?' (DbType = DateTime2), @p21='?' (DbType = Int32), @p22='?' (DbType = Int32), @p23='?' (DbType = Int32), @p24='?' (Size = 1000), @p25='?' (DbType = Int32), @p26='?' (DbType = DateTime2), @p27='?' (DbType = Int32), @p28='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p29='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p30='?' (DbType = DateTime2), @p31='?' (DbType = Int32), @p32='?' (DbType = Int32), @p33='?' (DbType = Int32), @p34='?' (Size = 1000), @p35='?' (DbType = Int32), @p36='?' (DbType = DateTime2), @p37='?' (DbType = Int32), @p38='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p39='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p40='?' (DbType = DateTime2), @p41='?' (DbType = Int32), @p42='?' (DbType = Int32), @p43='?' (DbType = Int32), @p44='?' (Size = 1000), @p45='?' (DbType = Int32), @p46='?' (DbType = DateTime2), @p47='?' (DbType = Int32), @p48='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p49='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p50='?' (DbType = DateTime2), @p51='?' (DbType = Int32), @p52='?' (DbType = Int32), @p53='?' (DbType = Int32), @p54='?' (Size = 1000), @p55='?' (DbType = Int32), @p56='?' (DbType = DateTime2), @p57='?' (DbType = Int32), @p58='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p59='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p60='?' (DbType = DateTime2), @p61='?' (DbType = Int32), @p62='?' (DbType = Int32), @p63='?' (DbType = Int32), @p64='?' (Size = 1000), @p65='?' (DbType = Int32), @p66='?' (DbType = DateTime2), @p67='?' (DbType = Int32), @p68='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p69='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p70='?' (DbType = DateTime2), @p71='?' (DbType = Int32), @p72='?' (DbType = Int32), @p73='?' (DbType = Int32), @p74='?' (Size = 1000), @p75='?' (DbType = Int32), @p76='?' (DbType = DateTime2), @p77='?' (DbType = Int32), @p78='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p79='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p80='?' (DbType = DateTime2), @p81='?' (DbType = Int32), @p82='?' (DbType = Int32), @p83='?' (DbType = Int32), @p84='?' (Size = 1000), @p85='?' (DbType = Int32), @p86='?' (DbType = DateTime2), @p87='?' (DbType = Int32), @p88='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p89='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p90='?' (DbType = DateTime2), @p91='?' (DbType = Int32), @p92='?' (DbType = Int32), @p93='?' (DbType = Int32), @p94='?' (Size = 1000), @p95='?' (DbType = Int32), @p96='?' (DbType = DateTime2), @p97='?' (DbType = Int32), @p98='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p99='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p100='?' (DbType = DateTime2), @p101='?' (DbType = Int32), @p102='?' (DbType = Int32), @p103='?' (DbType = Int32), @p104='?' (Size = 1000), @p105='?' (DbType = Int32), @p106='?' (DbType = DateTime2), @p107='?' (DbType = Int32), @p108='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p109='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p110='?' (DbType = DateTime2), @p111='?' (DbType = Int32), @p112='?' (DbType = Int32), @p113='?' (DbType = Int32), @p114='?' (Size = 1000), @p115='?' (DbType = Int32), @p116='?' (DbType = DateTime2), @p117='?' (DbType = Int32), @p118='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p119='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p120='?' (DbType = DateTime2), @p121='?' (DbType = Int32), @p122='?' (DbType = Int32), @p123='?' (DbType = Int32), @p124='?' (Size = 1000), @p125='?' (DbType = Int32), @p126='?' (DbType = DateTime2), @p127='?' (DbType = Int32), @p128='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p129='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p130='?' (DbType = DateTime2), @p131='?' (DbType = Int32), @p132='?' (DbType = Int32), @p133='?' (DbType = Int32), @p134='?' (Size = 1000), @p135='?' (DbType = Int32), @p136='?' (DbType = DateTime2), @p137='?' (DbType = Int32), @p138='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p139='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p140='?' (DbType = DateTime2), @p141='?' (DbType = Int32), @p142='?' (DbType = Int32), @p143='?' (DbType = Int32), @p144='?' (Size = 1000), @p145='?' (DbType = Int32), @p146='?' (DbType = DateTime2), @p147='?' (DbType = Int32), @p148='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p149='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p150='?' (DbType = DateTime2), @p151='?' (DbType = Int32), @p152='?' (DbType = Int32), @p153='?' (DbType = Int32), @p154='?' (Size = 1000), @p155='?' (DbType = Int32), @p156='?' (DbType = DateTime2), @p157='?' (DbType = Int32), @p158='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p159='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p160='?' (DbType = DateTime2), @p161='?' (DbType = Int32), @p162='?' (DbType = Int32), @p163='?' (DbType = Int32), @p164='?' (Size = 1000), @p165='?' (DbType = Int32), @p166='?' (DbType = DateTime2), @p167='?' (DbType = Int32), @p168='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p169='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p170='?' (DbType = DateTime2), @p171='?' (DbType = Int32), @p172='?' (DbType = Int32), @p173='?' (DbType = Int32), @p174='?' (Size = 1000), @p175='?' (DbType = Int32), @p176='?' (DbType = DateTime2), @p177='?' (DbType = Int32), @p178='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p179='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p180='?' (DbType = DateTime2), @p181='?' (DbType = Int32), @p182='?' (DbType = Int32), @p183='?' (DbType = Int32), @p184='?' (Size = 1000), @p185='?' (DbType = Int32), @p186='?' (DbType = DateTime2), @p187='?' (DbType = Int32), @p188='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p189='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p190='?' (DbType = DateTime2), @p191='?' (DbType = Int32), @p192='?' (DbType = Int32), @p193='?' (DbType = Int32), @p194='?' (Size = 1000), @p195='?' (DbType = Int32), @p196='?' (DbType = DateTime2), @p197='?' (DbType = Int32), @p198='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p199='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p200='?' (DbType = DateTime2), @p201='?' (DbType = Int32), @p202='?' (DbType = Int32), @p203='?' (DbType = Int32), @p204='?' (Size = 1000), @p205='?' (DbType = Int32), @p206='?' (DbType = DateTime2), @p207='?' (DbType = Int32), @p208='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p209='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p210='?' (DbType = DateTime2), @p211='?' (DbType = Int32), @p212='?' (DbType = Int32), @p213='?' (DbType = Int32), @p214='?' (Size = 1000), @p215='?' (DbType = Int32), @p216='?' (DbType = DateTime2), @p217='?' (DbType = Int32), @p218='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p219='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p220='?' (DbType = DateTime2), @p221='?' (DbType = Int32), @p222='?' (DbType = Int32), @p223='?' (DbType = Int32), @p224='?' (Size = 1000), @p225='?' (DbType = Int32), @p226='?' (DbType = DateTime2), @p227='?' (DbType = Int32), @p228='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p229='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p230='?' (DbType = DateTime2), @p231='?' (DbType = Int32), @p232='?' (DbType = Int32), @p233='?' (DbType = Int32), @p234='?' (Size = 1000), @p235='?' (DbType = Int32), @p236='?' (DbType = DateTime2), @p237='?' (DbType = Int32), @p238='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p239='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p240='?' (DbType = DateTime2), @p241='?' (DbType = Int32), @p242='?' (DbType = Int32), @p243='?' (DbType = Int32), @p244='?' (Size = 1000), @p245='?' (DbType = Int32), @p246='?' (DbType = DateTime2), @p247='?' (DbType = Int32), @p248='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p249='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p250='?' (DbType = DateTime2), @p251='?' (DbType = Int32), @p252='?' (DbType = Int32), @p253='?' (DbType = Int32), @p254='?' (Size = 1000), @p255='?' (DbType = Int32), @p256='?' (DbType = DateTime2), @p257='?' (DbType = Int32), @p258='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p259='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p260='?' (DbType = DateTime2), @p261='?' (DbType = Int32), @p262='?' (DbType = Int32), @p263='?' (DbType = Int32), @p264='?' (Size = 1000), @p265='?' (DbType = Int32), @p266='?' (DbType = DateTime2), @p267='?' (DbType = Int32), @p268='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p269='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p270='?' (DbType = DateTime2), @p271='?' (DbType = Int32), @p272='?' (DbType = Int32), @p273='?' (DbType = Int32), @p274='?' (Size = 1000), @p275='?' (DbType = Int32), @p276='?' (DbType = DateTime2), @p277='?' (DbType = Int32), @p278='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p279='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p280='?' (DbType = DateTime2), @p281='?' (DbType = Int32), @p282='?' (DbType = Int32), @p283='?' (DbType = Int32), @p284='?' (Size = 1000), @p285='?' (DbType = Int32), @p286='?' (DbType = DateTime2), @p287='?' (DbType = Int32), @p288='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p289='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p290='?' (DbType = DateTime2), @p291='?' (DbType = Int32), @p292='?' (DbType = Int32), @p293='?' (DbType = Int32), @p294='?' (Size = 1000), @p295='?' (DbType = Int32), @p296='?' (DbType = DateTime2), @p297='?' (DbType = Int32), @p298='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p299='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p300='?' (DbType = DateTime2), @p301='?' (DbType = Int32), @p302='?' (DbType = Int32), @p303='?' (DbType = Int32), @p304='?' (Size = 1000), @p305='?' (DbType = Int32), @p306='?' (DbType = DateTime2), @p307='?' (DbType = Int32), @p308='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p309='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p310='?' (DbType = DateTime2), @p311='?' (DbType = Int32), @p312='?' (DbType = Int32), @p313='?' (DbType = Int32), @p314='?' (Size = 1000), @p315='?' (DbType = Int32), @p316='?' (DbType = DateTime2), @p317='?' (DbType = Int32), @p318='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p319='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p320='?' (DbType = DateTime2), @p321='?' (DbType = Int32), @p322='?' (DbType = Int32), @p323='?' (DbType = Int32), @p324='?' (Size = 1000), @p325='?' (DbType = Int32), @p326='?' (DbType = DateTime2), @p327='?' (DbType = Int32), @p328='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p329='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p330='?' (DbType = DateTime2), @p331='?' (DbType = Int32), @p332='?' (DbType = Int32), @p333='?' (DbType = Int32), @p334='?' (Size = 1000), @p335='?' (DbType = Int32), @p336='?' (DbType = DateTime2), @p337='?' (DbType = Int32), @p338='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p339='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p340='?' (DbType = DateTime2), @p341='?' (DbType = Int32), @p342='?' (DbType = Int32), @p343='?' (DbType = Int32), @p344='?' (Size = 1000), @p345='?' (DbType = Int32), @p346='?' (DbType = DateTime2), @p347='?' (DbType = Int32), @p348='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p349='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p350='?' (DbType = DateTime2), @p351='?' (DbType = Int32), @p352='?' (DbType = Int32), @p353='?' (DbType = Int32), @p354='?' (Size = 1000), @p355='?' (DbType = Int32), @p356='?' (DbType = DateTime2), @p357='?' (DbType = Int32), @p358='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p359='?' (Precision = 18) (Scale = 2) (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      MERGE [MeterReadings] USING (
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, 0),
+      (@p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, 1),
+      (@p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, 2),
+      (@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39, 3),
+      (@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47, @p48, @p49, 4),
+      (@p50, @p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58, @p59, 5),
+      (@p60, @p61, @p62, @p63, @p64, @p65, @p66, @p67, @p68, @p69, 6),
+      (@p70, @p71, @p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79, 7),
+      (@p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87, @p88, @p89, 8),
+      (@p90, @p91, @p92, @p93, @p94, @p95, @p96, @p97, @p98, @p99, 9),
+      (@p100, @p101, @p102, @p103, @p104, @p105, @p106, @p107, @p108, @p109, 10),
+      (@p110, @p111, @p112, @p113, @p114, @p115, @p116, @p117, @p118, @p119, 11),
+      (@p120, @p121, @p122, @p123, @p124, @p125, @p126, @p127, @p128, @p129, 12),
+      (@p130, @p131, @p132, @p133, @p134, @p135, @p136, @p137, @p138, @p139, 13),
+      (@p140, @p141, @p142, @p143, @p144, @p145, @p146, @p147, @p148, @p149, 14),
+      (@p150, @p151, @p152, @p153, @p154, @p155, @p156, @p157, @p158, @p159, 15),
+      (@p160, @p161, @p162, @p163, @p164, @p165, @p166, @p167, @p168, @p169, 16),
+      (@p170, @p171, @p172, @p173, @p174, @p175, @p176, @p177, @p178, @p179, 17),
+      (@p180, @p181, @p182, @p183, @p184, @p185, @p186, @p187, @p188, @p189, 18),
+      (@p190, @p191, @p192, @p193, @p194, @p195, @p196, @p197, @p198, @p199, 19),
+      (@p200, @p201, @p202, @p203, @p204, @p205, @p206, @p207, @p208, @p209, 20),
+      (@p210, @p211, @p212, @p213, @p214, @p215, @p216, @p217, @p218, @p219, 21),
+      (@p220, @p221, @p222, @p223, @p224, @p225, @p226, @p227, @p228, @p229, 22),
+      (@p230, @p231, @p232, @p233, @p234, @p235, @p236, @p237, @p238, @p239, 23),
+      (@p240, @p241, @p242, @p243, @p244, @p245, @p246, @p247, @p248, @p249, 24),
+      (@p250, @p251, @p252, @p253, @p254, @p255, @p256, @p257, @p258, @p259, 25),
+      (@p260, @p261, @p262, @p263, @p264, @p265, @p266, @p267, @p268, @p269, 26),
+      (@p270, @p271, @p272, @p273, @p274, @p275, @p276, @p277, @p278, @p279, 27),
+      (@p280, @p281, @p282, @p283, @p284, @p285, @p286, @p287, @p288, @p289, 28),
+      (@p290, @p291, @p292, @p293, @p294, @p295, @p296, @p297, @p298, @p299, 29),
+      (@p300, @p301, @p302, @p303, @p304, @p305, @p306, @p307, @p308, @p309, 30),
+      (@p310, @p311, @p312, @p313, @p314, @p315, @p316, @p317, @p318, @p319, 31),
+      (@p320, @p321, @p322, @p323, @p324, @p325, @p326, @p327, @p328, @p329, 32),
+      (@p330, @p331, @p332, @p333, @p334, @p335, @p336, @p337, @p338, @p339, 33),
+      (@p340, @p341, @p342, @p343, @p344, @p345, @p346, @p347, @p348, @p349, 34),
+      (@p350, @p351, @p352, @p353, @p354, @p355, @p356, @p357, @p358, @p359, 35)) AS i ([BillingMonth], [Consumption], [CurrentIndex], [CustomerId], [Note], [PreviousIndex], [RecordedAt], [RecordedByUserId], [TotalAmount], [UnitPrice], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([BillingMonth], [Consumption], [CurrentIndex], [CustomerId], [Note], [PreviousIndex], [RecordedAt], [RecordedByUserId], [TotalAmount], [UnitPrice])
+      VALUES (i.[BillingMonth], i.[Consumption], i.[CurrentIndex], i.[CustomerId], i.[Note], i.[PreviousIndex], i.[RecordedAt], i.[RecordedByUserId], i.[TotalAmount], i.[UnitPrice])
+      OUTPUT INSERTED.[Id], i._Position;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [w].[Id], [w].[Amount], [w].[BillCode], [w].[BillingMonth], [w].[CreatedAt], [w].[CustomerId], [w].[DueDate], [w].[IsPaid], [w].[MeterReadingId], [w].[Note], [w].[PaidAt]
+      FROM [WaterBills] AS [w]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice]
+      FROM [MeterReadings] AS [m]
+      INNER JOIN [Customers] AS [c] ON [m].[CustomerId] = [c].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (26ms) [Parameters=[@p0='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p1='?' (Size = 30), @p2='?' (DbType = DateTime2), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Int32), @p5='?' (DbType = DateTime2), @p6='?' (DbType = Boolean), @p7='?' (DbType = Int32), @p8='?' (Size = 1000), @p9='?' (DbType = DateTime2), @p10='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p11='?' (Size = 30), @p12='?' (DbType = DateTime2), @p13='?' (DbType = DateTime2), @p14='?' (DbType = Int32), @p15='?' (DbType = DateTime2), @p16='?' (DbType = Boolean), @p17='?' (DbType = Int32), @p18='?' (Size = 1000), @p19='?' (DbType = DateTime2), @p20='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p21='?' (Size = 30), @p22='?' (DbType = DateTime2), @p23='?' (DbType = DateTime2), @p24='?' (DbType = Int32), @p25='?' (DbType = DateTime2), @p26='?' (DbType = Boolean), @p27='?' (DbType = Int32), @p28='?' (Size = 1000), @p29='?' (DbType = DateTime2), @p30='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p31='?' (Size = 30), @p32='?' (DbType = DateTime2), @p33='?' (DbType = DateTime2), @p34='?' (DbType = Int32), @p35='?' (DbType = DateTime2), @p36='?' (DbType = Boolean), @p37='?' (DbType = Int32), @p38='?' (Size = 1000), @p39='?' (DbType = DateTime2), @p40='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p41='?' (Size = 30), @p42='?' (DbType = DateTime2), @p43='?' (DbType = DateTime2), @p44='?' (DbType = Int32), @p45='?' (DbType = DateTime2), @p46='?' (DbType = Boolean), @p47='?' (DbType = Int32), @p48='?' (Size = 1000), @p49='?' (DbType = DateTime2), @p50='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p51='?' (Size = 30), @p52='?' (DbType = DateTime2), @p53='?' (DbType = DateTime2), @p54='?' (DbType = Int32), @p55='?' (DbType = DateTime2), @p56='?' (DbType = Boolean), @p57='?' (DbType = Int32), @p58='?' (Size = 1000), @p59='?' (DbType = DateTime2), @p60='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p61='?' (Size = 30), @p62='?' (DbType = DateTime2), @p63='?' (DbType = DateTime2), @p64='?' (DbType = Int32), @p65='?' (DbType = DateTime2), @p66='?' (DbType = Boolean), @p67='?' (DbType = Int32), @p68='?' (Size = 1000), @p69='?' (DbType = DateTime2), @p70='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p71='?' (Size = 30), @p72='?' (DbType = DateTime2), @p73='?' (DbType = DateTime2), @p74='?' (DbType = Int32), @p75='?' (DbType = DateTime2), @p76='?' (DbType = Boolean), @p77='?' (DbType = Int32), @p78='?' (Size = 1000), @p79='?' (DbType = DateTime2), @p80='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p81='?' (Size = 30), @p82='?' (DbType = DateTime2), @p83='?' (DbType = DateTime2), @p84='?' (DbType = Int32), @p85='?' (DbType = DateTime2), @p86='?' (DbType = Boolean), @p87='?' (DbType = Int32), @p88='?' (Size = 1000), @p89='?' (DbType = DateTime2), @p90='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p91='?' (Size = 30), @p92='?' (DbType = DateTime2), @p93='?' (DbType = DateTime2), @p94='?' (DbType = Int32), @p95='?' (DbType = DateTime2), @p96='?' (DbType = Boolean), @p97='?' (DbType = Int32), @p98='?' (Size = 1000), @p99='?' (DbType = DateTime2), @p100='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p101='?' (Size = 30), @p102='?' (DbType = DateTime2), @p103='?' (DbType = DateTime2), @p104='?' (DbType = Int32), @p105='?' (DbType = DateTime2), @p106='?' (DbType = Boolean), @p107='?' (DbType = Int32), @p108='?' (Size = 1000), @p109='?' (DbType = DateTime2), @p110='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p111='?' (Size = 30), @p112='?' (DbType = DateTime2), @p113='?' (DbType = DateTime2), @p114='?' (DbType = Int32), @p115='?' (DbType = DateTime2), @p116='?' (DbType = Boolean), @p117='?' (DbType = Int32), @p118='?' (Size = 1000), @p119='?' (DbType = DateTime2), @p120='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p121='?' (Size = 30), @p122='?' (DbType = DateTime2), @p123='?' (DbType = DateTime2), @p124='?' (DbType = Int32), @p125='?' (DbType = DateTime2), @p126='?' (DbType = Boolean), @p127='?' (DbType = Int32), @p128='?' (Size = 1000), @p129='?' (DbType = DateTime2), @p130='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p131='?' (Size = 30), @p132='?' (DbType = DateTime2), @p133='?' (DbType = DateTime2), @p134='?' (DbType = Int32), @p135='?' (DbType = DateTime2), @p136='?' (DbType = Boolean), @p137='?' (DbType = Int32), @p138='?' (Size = 1000), @p139='?' (DbType = DateTime2), @p140='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p141='?' (Size = 30), @p142='?' (DbType = DateTime2), @p143='?' (DbType = DateTime2), @p144='?' (DbType = Int32), @p145='?' (DbType = DateTime2), @p146='?' (DbType = Boolean), @p147='?' (DbType = Int32), @p148='?' (Size = 1000), @p149='?' (DbType = DateTime2), @p150='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p151='?' (Size = 30), @p152='?' (DbType = DateTime2), @p153='?' (DbType = DateTime2), @p154='?' (DbType = Int32), @p155='?' (DbType = DateTime2), @p156='?' (DbType = Boolean), @p157='?' (DbType = Int32), @p158='?' (Size = 1000), @p159='?' (DbType = DateTime2), @p160='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p161='?' (Size = 30), @p162='?' (DbType = DateTime2), @p163='?' (DbType = DateTime2), @p164='?' (DbType = Int32), @p165='?' (DbType = DateTime2), @p166='?' (DbType = Boolean), @p167='?' (DbType = Int32), @p168='?' (Size = 1000), @p169='?' (DbType = DateTime2), @p170='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p171='?' (Size = 30), @p172='?' (DbType = DateTime2), @p173='?' (DbType = DateTime2), @p174='?' (DbType = Int32), @p175='?' (DbType = DateTime2), @p176='?' (DbType = Boolean), @p177='?' (DbType = Int32), @p178='?' (Size = 1000), @p179='?' (DbType = DateTime2), @p180='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p181='?' (Size = 30), @p182='?' (DbType = DateTime2), @p183='?' (DbType = DateTime2), @p184='?' (DbType = Int32), @p185='?' (DbType = DateTime2), @p186='?' (DbType = Boolean), @p187='?' (DbType = Int32), @p188='?' (Size = 1000), @p189='?' (DbType = DateTime2), @p190='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p191='?' (Size = 30), @p192='?' (DbType = DateTime2), @p193='?' (DbType = DateTime2), @p194='?' (DbType = Int32), @p195='?' (DbType = DateTime2), @p196='?' (DbType = Boolean), @p197='?' (DbType = Int32), @p198='?' (Size = 1000), @p199='?' (DbType = DateTime2), @p200='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p201='?' (Size = 30), @p202='?' (DbType = DateTime2), @p203='?' (DbType = DateTime2), @p204='?' (DbType = Int32), @p205='?' (DbType = DateTime2), @p206='?' (DbType = Boolean), @p207='?' (DbType = Int32), @p208='?' (Size = 1000), @p209='?' (DbType = DateTime2), @p210='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p211='?' (Size = 30), @p212='?' (DbType = DateTime2), @p213='?' (DbType = DateTime2), @p214='?' (DbType = Int32), @p215='?' (DbType = DateTime2), @p216='?' (DbType = Boolean), @p217='?' (DbType = Int32), @p218='?' (Size = 1000), @p219='?' (DbType = DateTime2), @p220='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p221='?' (Size = 30), @p222='?' (DbType = DateTime2), @p223='?' (DbType = DateTime2), @p224='?' (DbType = Int32), @p225='?' (DbType = DateTime2), @p226='?' (DbType = Boolean), @p227='?' (DbType = Int32), @p228='?' (Size = 1000), @p229='?' (DbType = DateTime2), @p230='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p231='?' (Size = 30), @p232='?' (DbType = DateTime2), @p233='?' (DbType = DateTime2), @p234='?' (DbType = Int32), @p235='?' (DbType = DateTime2), @p236='?' (DbType = Boolean), @p237='?' (DbType = Int32), @p238='?' (Size = 1000), @p239='?' (DbType = DateTime2), @p240='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p241='?' (Size = 30), @p242='?' (DbType = DateTime2), @p243='?' (DbType = DateTime2), @p244='?' (DbType = Int32), @p245='?' (DbType = DateTime2), @p246='?' (DbType = Boolean), @p247='?' (DbType = Int32), @p248='?' (Size = 1000), @p249='?' (DbType = DateTime2), @p250='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p251='?' (Size = 30), @p252='?' (DbType = DateTime2), @p253='?' (DbType = DateTime2), @p254='?' (DbType = Int32), @p255='?' (DbType = DateTime2), @p256='?' (DbType = Boolean), @p257='?' (DbType = Int32), @p258='?' (Size = 1000), @p259='?' (DbType = DateTime2), @p260='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p261='?' (Size = 30), @p262='?' (DbType = DateTime2), @p263='?' (DbType = DateTime2), @p264='?' (DbType = Int32), @p265='?' (DbType = DateTime2), @p266='?' (DbType = Boolean), @p267='?' (DbType = Int32), @p268='?' (Size = 1000), @p269='?' (DbType = DateTime2), @p270='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p271='?' (Size = 30), @p272='?' (DbType = DateTime2), @p273='?' (DbType = DateTime2), @p274='?' (DbType = Int32), @p275='?' (DbType = DateTime2), @p276='?' (DbType = Boolean), @p277='?' (DbType = Int32), @p278='?' (Size = 1000), @p279='?' (DbType = DateTime2), @p280='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p281='?' (Size = 30), @p282='?' (DbType = DateTime2), @p283='?' (DbType = DateTime2), @p284='?' (DbType = Int32), @p285='?' (DbType = DateTime2), @p286='?' (DbType = Boolean), @p287='?' (DbType = Int32), @p288='?' (Size = 1000), @p289='?' (DbType = DateTime2), @p290='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p291='?' (Size = 30), @p292='?' (DbType = DateTime2), @p293='?' (DbType = DateTime2), @p294='?' (DbType = Int32), @p295='?' (DbType = DateTime2), @p296='?' (DbType = Boolean), @p297='?' (DbType = Int32), @p298='?' (Size = 1000), @p299='?' (DbType = DateTime2), @p300='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p301='?' (Size = 30), @p302='?' (DbType = DateTime2), @p303='?' (DbType = DateTime2), @p304='?' (DbType = Int32), @p305='?' (DbType = DateTime2), @p306='?' (DbType = Boolean), @p307='?' (DbType = Int32), @p308='?' (Size = 1000), @p309='?' (DbType = DateTime2), @p310='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p311='?' (Size = 30), @p312='?' (DbType = DateTime2), @p313='?' (DbType = DateTime2), @p314='?' (DbType = Int32), @p315='?' (DbType = DateTime2), @p316='?' (DbType = Boolean), @p317='?' (DbType = Int32), @p318='?' (Size = 1000), @p319='?' (DbType = DateTime2), @p320='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p321='?' (Size = 30), @p322='?' (DbType = DateTime2), @p323='?' (DbType = DateTime2), @p324='?' (DbType = Int32), @p325='?' (DbType = DateTime2), @p326='?' (DbType = Boolean), @p327='?' (DbType = Int32), @p328='?' (Size = 1000), @p329='?' (DbType = DateTime2), @p330='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p331='?' (Size = 30), @p332='?' (DbType = DateTime2), @p333='?' (DbType = DateTime2), @p334='?' (DbType = Int32), @p335='?' (DbType = DateTime2), @p336='?' (DbType = Boolean), @p337='?' (DbType = Int32), @p338='?' (Size = 1000), @p339='?' (DbType = DateTime2), @p340='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p341='?' (Size = 30), @p342='?' (DbType = DateTime2), @p343='?' (DbType = DateTime2), @p344='?' (DbType = Int32), @p345='?' (DbType = DateTime2), @p346='?' (DbType = Boolean), @p347='?' (DbType = Int32), @p348='?' (Size = 1000), @p349='?' (DbType = DateTime2), @p350='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p351='?' (Size = 30), @p352='?' (DbType = DateTime2), @p353='?' (DbType = DateTime2), @p354='?' (DbType = Int32), @p355='?' (DbType = DateTime2), @p356='?' (DbType = Boolean), @p357='?' (DbType = Int32), @p358='?' (Size = 1000), @p359='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      MERGE [WaterBills] USING (
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, 0),
+      (@p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, 1),
+      (@p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, 2),
+      (@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39, 3),
+      (@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47, @p48, @p49, 4),
+      (@p50, @p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58, @p59, 5),
+      (@p60, @p61, @p62, @p63, @p64, @p65, @p66, @p67, @p68, @p69, 6),
+      (@p70, @p71, @p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79, 7),
+      (@p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87, @p88, @p89, 8),
+      (@p90, @p91, @p92, @p93, @p94, @p95, @p96, @p97, @p98, @p99, 9),
+      (@p100, @p101, @p102, @p103, @p104, @p105, @p106, @p107, @p108, @p109, 10),
+      (@p110, @p111, @p112, @p113, @p114, @p115, @p116, @p117, @p118, @p119, 11),
+      (@p120, @p121, @p122, @p123, @p124, @p125, @p126, @p127, @p128, @p129, 12),
+      (@p130, @p131, @p132, @p133, @p134, @p135, @p136, @p137, @p138, @p139, 13),
+      (@p140, @p141, @p142, @p143, @p144, @p145, @p146, @p147, @p148, @p149, 14),
+      (@p150, @p151, @p152, @p153, @p154, @p155, @p156, @p157, @p158, @p159, 15),
+      (@p160, @p161, @p162, @p163, @p164, @p165, @p166, @p167, @p168, @p169, 16),
+      (@p170, @p171, @p172, @p173, @p174, @p175, @p176, @p177, @p178, @p179, 17),
+      (@p180, @p181, @p182, @p183, @p184, @p185, @p186, @p187, @p188, @p189, 18),
+      (@p190, @p191, @p192, @p193, @p194, @p195, @p196, @p197, @p198, @p199, 19),
+      (@p200, @p201, @p202, @p203, @p204, @p205, @p206, @p207, @p208, @p209, 20),
+      (@p210, @p211, @p212, @p213, @p214, @p215, @p216, @p217, @p218, @p219, 21),
+      (@p220, @p221, @p222, @p223, @p224, @p225, @p226, @p227, @p228, @p229, 22),
+      (@p230, @p231, @p232, @p233, @p234, @p235, @p236, @p237, @p238, @p239, 23),
+      (@p240, @p241, @p242, @p243, @p244, @p245, @p246, @p247, @p248, @p249, 24),
+      (@p250, @p251, @p252, @p253, @p254, @p255, @p256, @p257, @p258, @p259, 25),
+      (@p260, @p261, @p262, @p263, @p264, @p265, @p266, @p267, @p268, @p269, 26),
+      (@p270, @p271, @p272, @p273, @p274, @p275, @p276, @p277, @p278, @p279, 27),
+      (@p280, @p281, @p282, @p283, @p284, @p285, @p286, @p287, @p288, @p289, 28),
+      (@p290, @p291, @p292, @p293, @p294, @p295, @p296, @p297, @p298, @p299, 29),
+      (@p300, @p301, @p302, @p303, @p304, @p305, @p306, @p307, @p308, @p309, 30),
+      (@p310, @p311, @p312, @p313, @p314, @p315, @p316, @p317, @p318, @p319, 31),
+      (@p320, @p321, @p322, @p323, @p324, @p325, @p326, @p327, @p328, @p329, 32),
+      (@p330, @p331, @p332, @p333, @p334, @p335, @p336, @p337, @p338, @p339, 33),
+      (@p340, @p341, @p342, @p343, @p344, @p345, @p346, @p347, @p348, @p349, 34),
+      (@p350, @p351, @p352, @p353, @p354, @p355, @p356, @p357, @p358, @p359, 35)) AS i ([Amount], [BillCode], [BillingMonth], [CreatedAt], [CustomerId], [DueDate], [IsPaid], [MeterReadingId], [Note], [PaidAt], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([Amount], [BillCode], [BillingMonth], [CreatedAt], [CustomerId], [DueDate], [IsPaid], [MeterReadingId], [Note], [PaidAt])
+      VALUES (i.[Amount], i.[BillCode], i.[BillingMonth], i.[CreatedAt], i.[CustomerId], i.[DueDate], i.[IsPaid], i.[MeterReadingId], i.[Note], i.[PaidAt])
+      OUTPUT INSERTED.[Id], i._Position;
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5018
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Admin\OneDrive\Máy tính\SP_Chi_Diem\BTL\D1_nuoc_sach\DuAnNuocSach.Web
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND [u].[Role] = N'Staff'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Customers] AS [c]
+      WHERE [c].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [MeterReadings] AS [m]
+      WHERE [m].[BillingMonth] = @currentMonth
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[IsPaid] = CAST(0 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND [u].[Role] = N'Staff'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Customers] AS [c]
+      WHERE [c].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [MeterReadings] AS [m]
+      WHERE [m].[BillingMonth] = @currentMonth
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[IsPaid] = CAST(0 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND [u].[Role] = N'Staff'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Customers] AS [c]
+      WHERE [c].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [MeterReadings] AS [m]
+      WHERE [m].[BillingMonth] = @currentMonth
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[IsPaid] = CAST(0 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND [u].[Role] = N'Staff'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Customers] AS [c]
+      WHERE [c].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [MeterReadings] AS [m]
+      WHERE [m].[BillingMonth] = @currentMonth
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[IsPaid] = CAST(0 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@normalizedUsername='?' (Size = 50)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND LOWER([u].[Username]) = @normalizedUsername
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@normalizedUsername='?' (Size = 50)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND LOWER([u].[Username]) = @normalizedUsername
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@normalizedUsername='?' (Size = 50)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND LOWER([u].[Username]) = @normalizedUsername
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND [u].[Role] = N'Staff'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Customers] AS [c]
+      WHERE [c].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [MeterReadings] AS [m]
+      WHERE [m].[BillingMonth] = @currentMonth
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[IsPaid] = CAST(0 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(SUM([w].[Amount]), 0.0)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[BillingMonth] = @currentMonth
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(SUM([w].[Amount]), 0.0)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[BillingMonth] = @currentMonth AND [w].[IsPaid] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@currentMonth='?' (DbType = DateTime2), @currentUserId_Value='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [MeterReadings] AS [m]
+      WHERE [m].[BillingMonth] = @currentMonth AND [m].[RecordedByUserId] = @currentUserId_Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [m0].[Id], [m0].[BillingMonth], [m0].[Consumption], [m0].[CurrentIndex], [m0].[CustomerId], [m0].[Note], [m0].[PreviousIndex], [m0].[RecordedAt], [m0].[RecordedByUserId], [m0].[TotalAmount], [m0].[UnitPrice], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM (
+          SELECT TOP(@p) [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice]
+          FROM [MeterReadings] AS [m]
+          ORDER BY [m].[RecordedAt] DESC
+      ) AS [m0]
+      INNER JOIN [Customers] AS [c] ON [m0].[CustomerId] = [c].[Id]
+      INNER JOIN [Users] AS [u] ON [m0].[RecordedByUserId] = [u].[Id]
+      ORDER BY [m0].[RecordedAt] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [w0].[Id], [w0].[Amount], [w0].[BillCode], [w0].[BillingMonth], [w0].[CreatedAt], [w0].[CustomerId], [w0].[DueDate], [w0].[IsPaid], [w0].[MeterReadingId], [w0].[Note], [w0].[PaidAt], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice]
+      FROM (
+          SELECT TOP(@p) [w].[Id], [w].[Amount], [w].[BillCode], [w].[BillingMonth], [w].[CreatedAt], [w].[CustomerId], [w].[DueDate], [w].[IsPaid], [w].[MeterReadingId], [w].[Note], [w].[PaidAt]
+          FROM [WaterBills] AS [w]
+          ORDER BY [w].[BillingMonth] DESC, [w].[BillCode]
+      ) AS [w0]
+      INNER JOIN [Customers] AS [c] ON [w0].[CustomerId] = [c].[Id]
+      INNER JOIN [MeterReadings] AS [m] ON [w0].[MeterReadingId] = [m].[Id]
+      ORDER BY [w0].[BillingMonth] DESC, [w0].[BillCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice]
+      FROM [Customers] AS [c]
+      ORDER BY [c].[CustomerCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [MeterReadings] AS [m]
+      INNER JOIN [Customers] AS [c] ON [m].[CustomerId] = [c].[Id]
+      INNER JOIN [Users] AS [u] ON [m].[RecordedByUserId] = [u].[Id]
+      ORDER BY [m].[BillingMonth] DESC, [c].[CustomerCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice]
+      FROM [Customers] AS [c]
+      ORDER BY [c].[CustomerCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [MeterReadings] AS [m]
+      INNER JOIN [Customers] AS [c] ON [m].[CustomerId] = [c].[Id]
+      INNER JOIN [Users] AS [u] ON [m].[RecordedByUserId] = [u].[Id]
+      ORDER BY [m].[BillingMonth] DESC, [c].[CustomerCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [w].[Id], [w].[Amount], [w].[BillCode], [w].[BillingMonth], [w].[CreatedAt], [w].[CustomerId], [w].[DueDate], [w].[IsPaid], [w].[MeterReadingId], [w].[Note], [w].[PaidAt], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice]
+      FROM [WaterBills] AS [w]
+      INNER JOIN [Customers] AS [c] ON [w].[CustomerId] = [c].[Id]
+      INNER JOIN [MeterReadings] AS [m] ON [w].[MeterReadingId] = [m].[Id]
+      ORDER BY [w].[BillingMonth] DESC, [w].[BillCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [w].[Id], [w].[Amount], [w].[BillCode], [w].[BillingMonth], [w].[CreatedAt], [w].[CustomerId], [w].[DueDate], [w].[IsPaid], [w].[MeterReadingId], [w].[Note], [w].[PaidAt], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice]
+      FROM [WaterBills] AS [w]
+      INNER JOIN [Customers] AS [c] ON [w].[CustomerId] = [c].[Id]
+      INNER JOIN [MeterReadings] AS [m] ON [w].[MeterReadingId] = [m].[Id]
+      ORDER BY [w].[BillingMonth] DESC, [w].[BillCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [Users] AS [u]
+      ORDER BY [u].[Role], [u].[EmployeeCode]
+      OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [w].[Id], [w].[Amount], [w].[BillCode], [w].[BillingMonth], [w].[CreatedAt], [w].[CustomerId], [w].[DueDate], [w].[IsPaid], [w].[MeterReadingId], [w].[Note], [w].[PaidAt], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice]
+      FROM [WaterBills] AS [w]
+      INNER JOIN [Customers] AS [c] ON [w].[CustomerId] = [c].[Id]
+      INNER JOIN [MeterReadings] AS [m] ON [w].[MeterReadingId] = [m].[Id]
+      ORDER BY [w].[BillingMonth] DESC, [w].[BillCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [w].[Id], [w].[Amount], [w].[BillCode], [w].[BillingMonth], [w].[CreatedAt], [w].[CustomerId], [w].[DueDate], [w].[IsPaid], [w].[MeterReadingId], [w].[Note], [w].[PaidAt], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice]
+      FROM [WaterBills] AS [w]
+      INNER JOIN [Customers] AS [c] ON [w].[CustomerId] = [c].[Id]
+      INNER JOIN [MeterReadings] AS [m] ON [w].[MeterReadingId] = [m].[Id]
+      ORDER BY [w].[BillingMonth] DESC, [w].[BillCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM [MeterReadings] AS [m]
+      INNER JOIN [Customers] AS [c] ON [m].[CustomerId] = [c].[Id]
+      INNER JOIN [Users] AS [u] ON [m].[RecordedByUserId] = [u].[Id]
+      ORDER BY [m].[BillingMonth] DESC, [c].[CustomerCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice]
+      FROM [Customers] AS [c]
+      ORDER BY [c].[CustomerCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND [u].[Role] = N'Staff'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Customers] AS [c]
+      WHERE [c].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [MeterReadings] AS [m]
+      WHERE [m].[BillingMonth] = @currentMonth
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[IsPaid] = CAST(0 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(SUM([w].[Amount]), 0.0)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[BillingMonth] = @currentMonth
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(SUM([w].[Amount]), 0.0)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[BillingMonth] = @currentMonth AND [w].[IsPaid] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@currentMonth='?' (DbType = DateTime2), @currentUserId_Value='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [MeterReadings] AS [m]
+      WHERE [m].[BillingMonth] = @currentMonth AND [m].[RecordedByUserId] = @currentUserId_Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [m0].[Id], [m0].[BillingMonth], [m0].[Consumption], [m0].[CurrentIndex], [m0].[CustomerId], [m0].[Note], [m0].[PreviousIndex], [m0].[RecordedAt], [m0].[RecordedByUserId], [m0].[TotalAmount], [m0].[UnitPrice], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [u].[Id], [u].[CreatedAt], [u].[Department], [u].[Email], [u].[EmployeeCode], [u].[FullName], [u].[IsActive], [u].[PasswordHash], [u].[PhoneNumber], [u].[Role], [u].[Username]
+      FROM (
+          SELECT TOP(@p) [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice]
+          FROM [MeterReadings] AS [m]
+          ORDER BY [m].[RecordedAt] DESC
+      ) AS [m0]
+      INNER JOIN [Customers] AS [c] ON [m0].[CustomerId] = [c].[Id]
+      INNER JOIN [Users] AS [u] ON [m0].[RecordedByUserId] = [u].[Id]
+      ORDER BY [m0].[RecordedAt] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [w0].[Id], [w0].[Amount], [w0].[BillCode], [w0].[BillingMonth], [w0].[CreatedAt], [w0].[CustomerId], [w0].[DueDate], [w0].[IsPaid], [w0].[MeterReadingId], [w0].[Note], [w0].[PaidAt], [c].[Id], [c].[Address], [c].[CreatedAt], [c].[CustomerCode], [c].[FullName], [c].[IsActive], [c].[MeterSerial], [c].[Note], [c].[PhoneNumber], [c].[UnitPrice], [m].[Id], [m].[BillingMonth], [m].[Consumption], [m].[CurrentIndex], [m].[CustomerId], [m].[Note], [m].[PreviousIndex], [m].[RecordedAt], [m].[RecordedByUserId], [m].[TotalAmount], [m].[UnitPrice]
+      FROM (
+          SELECT TOP(@p) [w].[Id], [w].[Amount], [w].[BillCode], [w].[BillingMonth], [w].[CreatedAt], [w].[CustomerId], [w].[DueDate], [w].[IsPaid], [w].[MeterReadingId], [w].[Note], [w].[PaidAt]
+          FROM [WaterBills] AS [w]
+          ORDER BY [w].[BillingMonth] DESC, [w].[BillCode]
+      ) AS [w0]
+      INNER JOIN [Customers] AS [c] ON [w0].[CustomerId] = [c].[Id]
+      INNER JOIN [MeterReadings] AS [m] ON [w0].[MeterReadingId] = [m].[Id]
+      ORDER BY [w0].[BillingMonth] DESC, [w0].[BillCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Users] AS [u]
+      WHERE [u].[IsActive] = CAST(1 AS bit) AND [u].[Role] = N'Staff'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [Customers] AS [c]
+      WHERE [c].[IsActive] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@currentMonth='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [MeterReadings] AS [m]
+      WHERE [m].[BillingMonth] = @currentMonth
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [WaterBills] AS [w]
+      WHERE [w].[IsPaid] = CAST(0 AS bit)

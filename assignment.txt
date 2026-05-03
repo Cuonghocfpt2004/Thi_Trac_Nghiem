@@ -1,41 +1,14 @@
-Trường Đại học Mở Hà Nội BÀI TẬP LỚN
-Khoa Công nghệ Thông tin Môn học: Lập trình web
-1 / 13
-Đề 3
-ng web ite Thi tr nghiệ tr t n
-1. Mô tả:
- Tr c n h t h nh th c th n ười th s chọn t t s c u trả ờ
-ch s n n vớ c c câu hỏ ch trước ược chọn ngẫu nh ên th nh ề thi. Ngoài
-hình th c chọn phươn n trả lờ , n ười thi còn có thể nhập vào câu trả lời của
-mình rồ sau s s nh vớ phươn n ún .
- Đề thi s ược sinh ngẫu nhiên, tùy theo từng lần thi, từng môn thi và s ượng câu
-hỏ cũn như thời gian thi s phụ thu c và từng kì thi của từn ôn. T êu chí ể
-s nh ề thi có thể căn c theo tổng s câu hoặc tổng s ểm trong bài thi.
- M t website dành cho thi Trực tuyến cần thiết kế ể n ười quản trị hoặc các giáo
-viên có thể thêm, cập nhật môn thi và kho câu hỏi tr c nghi m cho từng môn.
- Mỗi thí sinh dự thi s sử dụng tài khoản của nh ể ăn nhập vào website khi
-thi.
-2. êu cầu:
- Côn n h : ASP.NET
- CSDL: MS SQL Server
- Chươn tr nh cần ả ả c c n h p vụ chính của bài toán.
- G a n thuận t n, n , p n chu n R sp ns v
- Đả ả c c phần C nt s , S rv r s .
- Đả ả ả ật thôn t n, ph n c p sử ụn ch c năn , ch n ược c c ểu t n
-côn cơ ản.
-3. Sản phẩ ần nộp gồ :
-Mỗ nh n p 01 (c ch th c n p, thờ an n p th qu ịnh của từn ớp) ồ :
-3.1. Quyển c B tập ớn ( ản PDF):
-th c u trúc tạ
-https://docs.google.com/document/d/14HwrKP3OspQdsrWsHiUror7Axr
-glmb8lZwG40RlLOZw/edit?usp=sharing
-tr nh y th qu ịnh ch B tập ớn tạ
+﻿Nội dung bài tập
 
--- 1 of 2 --
+Xây dựng hệ thống quản lý cấp nước và xử lý hóa đơn cho mạng lưới cấp nước sạch.
 
-http://www.fithou.edu.vn/userfiles/files/bieumau/QuidinhTrinhbayBaoc
-ao_v4_5_2_1.pdf
-3.2. T p nén (chu n ZIP) ch a sản ph thực h n
+Mục tiêu:
+- Quản lý thông tin người dùng và phân quyền truy cập.
+- Quản lý danh mục cấp nước, các mục dữ liệu tham chiếu và chu kỳ xử lý.
+- Cho phép cấu hình chu kỳ, chạy xử lý, và xem kết quả.
+- Sử dụng ASP.NET Core MVC (.NET 10), SQL Server và Entity Framework Core.
 
--- 2 of 2 --
-
+Yêu cầu kỹ thuật:
+- Giao diện Razor Views kết hợp Bootstrap.
+- Cấu hình kết nối cơ sở dữ liệu trong ThiTracNghiem.Web/appsettings.json.
+- Hỗ trợ đăng nhập, phân quyền Admin và Staff.

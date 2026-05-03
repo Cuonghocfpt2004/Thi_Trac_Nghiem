@@ -1,0 +1,94 @@
+@model IReadOnlyList<Customer>
+@{
+    ViewData["Title"] = "Khách hàng";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">HỒ SƠ KHÁCH HÀNG</span>
+        <h1>Quản lý khách hàng sử dụng nước</h1>
+        <p>Tra cứu, cập nhật và kiểm soát toàn bộ hồ sơ khách hàng theo mã, địa chỉ, số đồng hồ và trạng thái hoạt động.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-accent" asp-action="Create">Thêm khách hàng</a>
+    </div>
+</section>
+
+<section class="filter-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-lg-6">
+            <label class="form-label">Từ khóa tra cứu</label>
+            <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control" placeholder="Mã khách hàng, họ tên, địa chỉ, số đồng hồ..." />
+        </div>
+        <div class="col-lg-3">
+            <label class="form-label">Trạng thái hồ sơ</label>
+            <select name="isActive" class="form-select">
+                <option value="">Tất cả trạng thái</option>
+                <option value="true" selected="@(ViewBag.IsActive is bool b1 && b1)">Đang hoạt động</option>
+                <option value="false" selected="@(ViewBag.IsActive is bool b2 && !b2)">Đã khóa</option>
+            </select>
+        </div>
+        <div class="col-lg-3 d-flex gap-2">
+            <button type="submit" class="btn btn-outline-dark w-100">Lọc dữ liệu</button>
+            <a class="btn btn-outline-secondary w-100" asp-action="Index">Xóa lọc</a>
+        </div>
+    </form>
+</section>
+
+<section class="content-card">
+    <div class="data-toolbar">
+        <div>
+            <strong>@Model.Count hồ sơ khách hàng</strong>
+            <span>Danh sách được tối ưu để thao tác nhanh, theo dõi tình trạng và chỉnh sửa trực tiếp khi cần.</span>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Mã KH</th>
+                    <th>Khách hàng</th>
+                    <th>Địa chỉ</th>
+                    <th>Số đồng hồ</th>
+                    <th>Đơn giá</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var customer in Model)
+                {
+                    <tr>
+                        <td>@customer.CustomerCode</td>
+                        <td>
+                            <strong>@customer.FullName</strong>
+                            @if (!string.IsNullOrWhiteSpace(customer.PhoneNumber))
+                            {
+                                <div class="text-muted small">@customer.PhoneNumber</div>
+                            }
+                        </td>
+                        <td>@customer.Address</td>
+                        <td>@customer.MeterSerial</td>
+                        <td>@customer.UnitPrice.ToString("N0") đ/m3</td>
+                        <td>
+                            <span class="badge rounded-pill @(customer.IsActive ? "text-bg-success" : "text-bg-secondary")">
+                                @(customer.IsActive ? "Hoạt động" : "Đã khóa")
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@customer.Id">Chỉnh sửa</a>
+                                @if (customer.IsActive)
+                                {
+                                    <form asp-action="Delete" asp-route-id="@customer.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm" onclick="return confirm('Bạn có chắc muốn khóa hồ sơ khách hàng này?');">Khóa hồ sơ</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

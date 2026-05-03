@@ -1,0 +1,69 @@
+@model ThiTracNghiem.Web.Models.Account.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="row justify-content-center">
+    <div class="col-xl-11">
+        <section class="split-panel split-panel-showcase">
+            <div class="form-shell">
+                <span class="section-kicker">ĐĂNG NHẬP HỆ THỐNG</span>
+                <h1 class="display-subtitle">Truy cập trung tâm quản lý thu phí nước sạch.</h1>
+                <p class="lead-copy">
+                    Đăng nhập để quản lý khách hàng, nhập chỉ số đồng hồ, theo dõi hóa đơn và điều phối toàn bộ nghiệp vụ thu phí hàng tháng.
+                </p>
+
+                <form asp-action="Login" method="post" class="mt-4">
+                    <input asp-for="ReturnUrl" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label asp-for="Username" class="form-label">Tên đăng nhập</label>
+                            <input asp-for="Username" class="form-control form-control-lg" placeholder="Nhập tên đăng nhập" autofocus />
+                            <span asp-validation-for="Username" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Password" class="form-label">Mật khẩu</label>
+                            <input asp-for="Password" class="form-control form-control-lg" placeholder="Nhập mật khẩu" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="button-row mt-4">
+                        <button type="submit" class="btn btn-accent btn-lg">Đăng nhập</button>
+                        <a class="btn btn-outline-dark btn-lg" asp-controller="Home" asp-action="Index">Quay lại trang chủ</a>
+                    </div>
+                </form>
+            </div>
+
+            <aside class="split-panel-side">
+                <span class="section-kicker">TÀI KHOẢN MẪU</span>
+                <h2>Kiểm tra nhanh theo từng vai trò</h2>
+                <p class="tiny-note">
+                    Hệ thống đã có sẵn dữ liệu mẫu để bạn trải nghiệm luồng quản trị, ghi chỉ số và theo dõi thu phí ngay lập tức.
+                </p>
+
+                <div class="login-credential-list">
+                    <article class="login-credential-item">
+                        <strong>Quản trị viên</strong>
+                        <code>admin / Admin@123</code>
+                    </article>
+                    <article class="login-credential-item">
+                        <strong>Nhân viên ghi số</strong>
+                        <code>nhanvien1 / Staff@123</code>
+                    </article>
+                    <article class="login-credential-item">
+                        <strong>Nhân viên thu phí</strong>
+                        <code>nhanvien2 / Staff@123</code>
+                    </article>
+                </div>
+            </aside>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

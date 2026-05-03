@@ -1,0 +1,92 @@
+@model IReadOnlyList<WaterBill>
+@{
+    ViewData["Title"] = "Hóa đơn";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">HÓA ĐƠN THU PHÍ</span>
+        <h1>Theo dõi phát hành và thanh toán</h1>
+        <p>Lọc hóa đơn theo kỳ, theo khách hàng và cập nhật trạng thái thanh toán để kiểm soát doanh thu chặt chẽ.</p>
+    </div>
+</section>
+
+<section class="filter-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-lg-5">
+            <label class="form-label">Từ khóa tra cứu</label>
+            <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control" placeholder="Mã hóa đơn, mã khách hàng, tên khách hàng..." />
+        </div>
+        <div class="col-lg-3">
+            <label class="form-label">Trạng thái thanh toán</label>
+            <select name="isPaid" class="form-select">
+                <option value="">Tất cả trạng thái</option>
+                <option value="true" selected="@(ViewBag.IsPaid is bool b1 && b1)">Đã thanh toán</option>
+                <option value="false" selected="@(ViewBag.IsPaid is bool b2 && !b2)">Chưa thanh toán</option>
+            </select>
+        </div>
+        <div class="col-lg-2">
+            <label class="form-label">Kỳ hóa đơn</label>
+            <input type="month" name="month" value="@ViewBag.Month" class="form-control" />
+        </div>
+        <div class="col-lg-2">
+            <button type="submit" class="btn btn-outline-dark w-100">Lọc dữ liệu</button>
+        </div>
+    </form>
+</section>
+
+<section class="content-card">
+    <div class="data-toolbar">
+        <div>
+            <strong>@Model.Count hóa đơn</strong>
+            <span>Danh sách hỗ trợ theo dõi nhanh tình trạng thu phí và mở chi tiết để cập nhật khi cần.</span>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Mã hóa đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Kỳ</th>
+                    <th>Tiêu thụ</th>
+                    <th>Số tiền</th>
+                    <th>Hạn thu</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var bill in Model)
+                {
+                    <tr>
+                        <td>@bill.BillCode</td>
+                        <td>
+                            <strong>@bill.Customer?.FullName</strong>
+                            <div class="text-muted small">@bill.Customer?.CustomerCode</div>
+                        </td>
+                        <td>@bill.BillingMonth.ToString("MM/yyyy")</td>
+                        <td>@(bill.MeterReading?.Consumption ?? 0) m3</td>
+                        <td>@bill.Amount.ToString("N0") đ</td>
+                        <td>@bill.DueDate.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <span class="badge rounded-pill @(bill.IsPaid ? "text-bg-success" : "text-bg-warning")">
+                                @(bill.IsPaid ? "Đã thanh toán" : "Chưa thanh toán")
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a class="btn btn-outline-dark btn-sm" asp-action="Edit" asp-route-id="@bill.Id">Chi tiết</a>
+                                <form asp-action="TogglePaid" asp-route-id="@bill.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                        @(bill.IsPaid ? "Chuyển về chưa thu" : "Đánh dấu đã thu")
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

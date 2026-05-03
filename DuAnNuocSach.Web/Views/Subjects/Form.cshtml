@@ -1,0 +1,79 @@
+﻿@model ThiTracNghiem.Web.Models.Subjects.SubjectFormViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "Sửa danh mục" : "Tạo danh mục";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">QUẢN LÝ DANH MỤC</span>
+        <h1>@Html.Raw(ViewData["Title"])</h1>
+        <p>Đặt tên danh mục rõ ràng và giữ mã danh mục ngắn gọn để các màn quản lý dễ quét hơn.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-outline-dark" asp-action="Index">Quay lại</a>
+    </div>
+</section>
+
+<section class="form-shell">
+    <div class="form-shell-grid">
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="Code" class="form-label">Mã môn</label>
+                    <input asp-for="Code" class="form-control" />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Name" class="form-label">Tên môn</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">Mô tả</label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                @if (User.IsInRole(RoleNames.Admin))
+                {
+                    <div class="col-md-6">
+                        <label asp-for="ManagerUserId" class="form-label">Giảng viên phụ trách</label>
+                        <select asp-for="ManagerUserId" class="form-select" asp-items="ViewBag.TeacherOptions">
+                            <option value="">-- Chọn giảng viên --</option>
+                        </select>
+                        <span asp-validation-for="ManagerUserId" class="text-danger"></span>
+                    </div>
+                }
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label">Môn học đang hoạt động</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-accent">Lưu môn học</button>
+                <a class="btn btn-outline-dark" asp-action="Index">Hủy</a>
+            </div>
+        </form>
+
+        <aside class="form-side-note">
+            <span class="section-kicker">GỢI Ý</span>
+            <h2>Cách đặt thông tin</h2>
+            <ul class="feature-list">
+                <li>Mã môn nên ngắn, nhất quán và không trùng.</li>
+                <li>Tên môn nên dễ hiểu để thí sinh nhận ra nhanh.</li>
+                <li>Mô tả nên ghi ngắn gọn về phạm vi câu hỏi hoặc mục tiêu ôn tập.</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

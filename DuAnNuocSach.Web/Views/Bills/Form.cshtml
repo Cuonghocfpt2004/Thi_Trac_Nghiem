@@ -1,0 +1,86 @@
+@model ThiTracNghiem.Web.Models.Bills.BillEditViewModel
+@{
+    ViewData["Title"] = "Chi tiết hóa đơn";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">CHI TIẾT HÓA ĐƠN</span>
+        <h1>Cập nhật thông tin thu phí</h1>
+        <p>Điều chỉnh hạn thanh toán, ghi chú nghiệp vụ và xác nhận trạng thái thu tiền đối với từng hóa đơn.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-outline-dark" asp-action="Index">Quay lại danh sách</a>
+    </div>
+</section>
+
+<section class="form-shell">
+    <div class="form-shell-grid">
+        <form asp-action="Edit" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Mã hóa đơn</label>
+                    <input value="@Model.BillCode" class="form-control" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Khách hàng</label>
+                    <input value="@($"{Model.CustomerCode} - {Model.CustomerName}")" class="form-control" readonly />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Kỳ hóa đơn</label>
+                    <input value="@Model.BillingMonth.ToString("MM/yyyy")" class="form-control" readonly />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Sản lượng tiêu thụ</label>
+                    <input value="@Model.Consumption m3" class="form-control" readonly />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tổng tiền</label>
+                    <input value="@Model.Amount.ToString("N0") đ" class="form-control" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DueDate" class="form-label">Hạn thanh toán</label>
+                    <input asp-for="DueDate" type="date" class="form-control" />
+                    <span asp-validation-for="DueDate" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsPaid" class="form-check-input" />
+                        <label asp-for="IsPaid" class="form-check-label">Đã thanh toán</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PaidAt" class="form-label">Thời điểm thu tiền</label>
+                    <input asp-for="PaidAt" type="datetime-local" class="form-control" value="@(Model.PaidAt?.ToString("yyyy-MM-ddTHH:mm"))" />
+                    <span asp-validation-for="PaidAt" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Note" class="form-label">Ghi chú nghiệp vụ</label>
+                    <textarea asp-for="Note" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Note" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-accent">Lưu cập nhật hóa đơn</button>
+                <a class="btn btn-outline-dark" asp-action="Index">Hủy</a>
+            </div>
+        </form>
+
+        <aside class="form-side-note">
+            <span class="section-kicker">GỢI Ý THAO TÁC</span>
+            <h2>Đảm bảo thông tin thu phí nhất quán</h2>
+            <ul class="feature-list">
+                <li>Nếu đánh dấu đã thanh toán mà chưa nhập thời điểm thu, hệ thống sẽ tự dùng thời điểm hiện tại.</li>
+                <li>Hạn thanh toán có thể điều chỉnh để bám sát thực tế gửi thông báo đến khách hàng.</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

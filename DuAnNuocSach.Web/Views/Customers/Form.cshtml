@@ -1,0 +1,88 @@
+@model ThiTracNghiem.Web.Models.Customers.CustomerFormViewModel
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "Chỉnh sửa khách hàng" : "Thêm khách hàng";
+}
+
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <span class="section-kicker">KHÁCH HÀNG</span>
+        <h1>@ViewData["Title"]</h1>
+        <p>Nhập đầy đủ thông tin nhận diện, địa chỉ lắp đặt, số đồng hồ và đơn giá để chuẩn hóa dữ liệu tính cước.</p>
+    </div>
+    <div class="page-heading-actions">
+        <a class="btn btn-outline-dark" asp-action="Index">Quay lại danh sách</a>
+    </div>
+</section>
+
+<section class="form-shell">
+    <div class="form-shell-grid">
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="CustomerCode" class="form-label">Mã khách hàng</label>
+                    <input asp-for="CustomerCode" class="form-control" />
+                    <span asp-validation-for="CustomerCode" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="FullName" class="form-label">Họ và tên</label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Address" class="form-label">Địa chỉ sử dụng nước</label>
+                    <input asp-for="Address" class="form-control" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="PhoneNumber" class="form-label">Số điện thoại</label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="MeterSerial" class="form-label">Số seri đồng hồ</label>
+                    <input asp-for="MeterSerial" class="form-control" />
+                    <span asp-validation-for="MeterSerial" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="UnitPrice" class="form-label">Đơn giá nước (đ/m3)</label>
+                    <input asp-for="UnitPrice" class="form-control" />
+                    <span asp-validation-for="UnitPrice" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Note" class="form-label">Ghi chú nghiệp vụ</label>
+                    <textarea asp-for="Note" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Note" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label">Hồ sơ đang hoạt động</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" class="btn btn-accent">Lưu thông tin khách hàng</button>
+                <a class="btn btn-outline-dark" asp-action="Index">Hủy</a>
+            </div>
+        </form>
+
+        <aside class="form-side-note">
+            <span class="section-kicker">KIỂM TRA DỮ LIỆU</span>
+            <h2>Những điểm cần lưu ý trước khi lưu</h2>
+            <ul class="feature-list">
+                <li>Mã khách hàng và số seri đồng hồ phải là duy nhất.</li>
+                <li>Địa chỉ nên ghi đầy đủ để hỗ trợ ghi chỉ số tại hiện trường.</li>
+                <li>Đơn giá cần khớp với chính sách áp dụng cho khách hàng.</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
